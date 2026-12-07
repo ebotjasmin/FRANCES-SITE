@@ -70,6 +70,19 @@ export default function SpecialCourses() {
       id="formacoes"
       className="max-w-[1600px] mx-auto px-5 lg:px-10 py-16 lg:py-24"
     >
+      {!reduced && (
+        <video
+          className="df-background-video"
+          src="/videos/paris.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        />
+      )}
+      <div className="df-video-overlay" aria-hidden="true" />
+
 
       <motion.div
         initial={reduced ? false : { opacity: 0, y: 30 }}

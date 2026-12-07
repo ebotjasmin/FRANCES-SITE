@@ -42,6 +42,20 @@ export default function Navbar() {
             className="absolute left-1/2 top-1/2 h-auto w-[146px] max-w-none -translate-x-1/2 -translate-y-1/2"
           />
         </span>
+            <span
+              data-drf-wordmark
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 whitespace-nowrap min-[1150px]:static min-[1150px]:ml-2 min-[1150px]:inline-flex min-[1150px]:translate-x-0 min-[1150px]:translate-y-0"
+            >
+              <span className="font-display text-[clamp(1rem,4.6vw,2.65rem)] font-bold leading-none tracking-[0.045em] text-[#0B1736] max-[420px]:text-[clamp(0.9rem,4.1vw,1.1rem)] min-[1150px]:text-xl 2xl:text-2xl">
+                DOUTOR FRANCÊS
+              </span>
+              <span className="flex h-px w-9" aria-hidden="true">
+                <span className="w-1/2 bg-[#315BE8]" />
+                <span className="w-1/2 bg-[#C92F46]" />
+              </span>
+            </span>
+
       </Link>
 
           <nav className="hidden min-[1150px]:flex items-center gap-4 2xl:gap-7">
