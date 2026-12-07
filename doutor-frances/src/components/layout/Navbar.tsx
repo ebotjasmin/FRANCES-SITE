@@ -1,0 +1,108 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import { whatsappLink, messages } from "../../lib/whatsapp";
+import { motion, AnimatePresence } from "framer-motion";
+
+const links = [
+  { name: "Início", href: "/" },
+  { name: "Cursos", href: "/#cursos" },
+  { name: "Método DrF", href: "/#metodo" },
+  { name: "Materiais", href: "/materiais" },
+  { name: "Loja", href: "/loja" },
+  { name: "Teste de nível", href: "/#teste-de-nivel" },
+  { name: "Blog", href: "/blog" },
+  { name: "Contato", href: "/contato" },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 bg-ivory">
+
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-10">
+
+        <div className="flex items-center justify-between h-18 lg:h-20 border-b border-navy">
+
+          <Link
+            href="/"
+            className="font-display text-3xl lg:text-4xl font-bold tracking-tight whitespace-nowrap"
+          >
+            Doutor Francês
+          </Link>
+
+          <nav className="hidden min-[1150px]:flex items-center gap-4 2xl:gap-7">
+            {links.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className="relative group font-display text-lg 2xl:text-xl font-semibold whitespace-nowrap"
+              >
+                {link.name}
+
+                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full" />
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-4">
+
+            <Link
+              href={whatsappLink(messages.enrollment) ?? "/#formacoes"} target="_blank" rel="noopener noreferrer"
+              className="hidden sm:block bg-navy text-white px-6 py-3 font-display text-xl font-semibold hover:bg-gold-dark transition-colors duration-300"
+            >
+              Matricule-se
+            </Link>
+
+            <button
+              onClick={() => setOpen(!open)}
+              className="min-[1150px]:hidden"
+              aria-label="Abrir ou fechar menu"
+              aria-expanded={open}
+            >
+              {open ? <X size={30} /> : <Menu size={30} />}
+            </button>
+
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {open && (
+            <motion.nav
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.35 }}
+              className="overflow-hidden min-[1150px]:hidden"
+            >
+              <div className="flex flex-col py-6">
+                {links.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="font-display text-2xl font-semibold py-3 border-b border-navy/10 hover:text-gold-dark"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+
+                <Link
+                  href={whatsappLink(messages.enrollment) ?? "/#formacoes"} target="_blank" rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="bg-navy text-white text-center py-4 mt-5"
+                >
+                  Matricule-se
+                </Link>
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+
+      </div>
+    </header>
+  );
+}
