@@ -17,9 +17,48 @@ import "@fontsource/dm-sans/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Doutor Francês | Aprenda francês com um professor nativo",
+  metadataBase: new URL(
+    "https://doutor-frances.pages.dev"
+  ),
+  title:
+    "Doutor Francês | Aprenda francês com um professor nativo",
   description:
-    "Aprenda francês com aulas ao vivo, metodologia personalizada e acompanhamento individual.",
+    "Aprenda francês com professor nativo, aulas ao vivo, metodologia personalizada, preparação TCF e DELF e materiais gratuitos.",
+  applicationName: "Doutor Francês",
+  keywords: [
+    "curso de francês",
+    "professor nativo de francês",
+    "aulas de francês online",
+    "francês para brasileiros",
+    "preparatório TCF",
+    "preparatório DELF",
+    "Doutor Francês",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Doutor Francês",
+    title: "Doutor Francês",
+    description:
+      "Aprenda francês com professor nativo e aulas personalizadas.",
+    images: [
+      {
+        url: "/images/professor/ceo.webp",
+        alt: "Professor Prince — Doutor Francês",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Doutor Francês",
+    description:
+      "Aprenda francês com professor nativo.",
+    images: ["/images/professor/ceo.webp"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

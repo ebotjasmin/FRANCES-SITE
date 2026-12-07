@@ -1,40 +1,114 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, Clock } from "lucide-react";
+import { articles } from "../../data/articles";
 
 export const metadata: Metadata = {
   title: "Blog | Doutor Francês",
-  description: "Dicas de francês para brasileiros, com exemplos e exercícios.",
+  description:
+    "Aprenda francês com dicas de gramática, vocabulário, cultura e certificações.",
 };
 
 export default function BlogPage() {
-  return (
-    <main className="mx-auto max-w-5xl px-6 py-16 lg:py-24">
-      <h1 className="font-display text-6xl leading-none md:text-8xl">
-        Blog Doutor Francês
-      </h1>
-      <p className="mt-5 text-lg text-navy/75">
-        Dicas de pronúncia, vocabulário e prática para quem estuda francês.
-      </p>
+  const featured = articles[0];
 
-      <article className="mt-12 border-y border-navy/25 py-8">
-        <p className="text-sm font-semibold uppercase tracking-widest text-gold-dark">
-          Primeiros passos
-        </p>
-        <h2 className="mt-3 font-display text-4xl md:text-5xl">
-          <Link href="/blog/frances-do-zero" className="hover:text-gold-dark">
-            Como começar a falar francês do zero?
+  return (
+    <main className="df-blog-page">
+
+      <section className="df-blog-hero">
+        <p>LE JOURNAL · DOUTOR FRANÇAIS</p>
+        <h1>Le plaisir d’apprendre.</h1>
+        <span>Língua, cultura e descobertas.</span>
+      </section>
+
+      <div className="df-blog-container">
+
+        <article className="df-blog-featured">
+
+          <Link href={`/blog/${featured.slug}`}>
+            <Image
+              src={featured.image}
+              alt={featured.title}
+              width={1000}
+              height={650}
+            />
           </Link>
+
+          <div className="df-blog-featured-content">
+            <p className="df-book-category">
+              EM DESTAQUE · {featured.category}
+            </p>
+
+            <h2>{featured.title}</h2>
+            <p>{featured.description}</p>
+
+            <Link
+              href={`/blog/${featured.slug}`}
+              className="df-book-link"
+            >
+              Ler artigo
+              <ArrowUpRight size={20} />
+            </Link>
+          </div>
+
+        </article>
+
+        <h2 className="df-blog-section-title">
+          Explore nossos artigos.
         </h2>
-        <p className="mt-4 max-w-xl text-navy/75">
-          Pratique uma apresentação de três frases e aprenda a adaptá-la à sua vida.
-        </p>
-        <Link
-          href="/blog/frances-do-zero"
-          className="mt-5 inline-block font-medium underline underline-offset-4"
-        >
-          Ler artigo
-        </Link>
-      </article>
+
+        <div className="df-blog-grid">
+
+          {articles.slice(1).map((article) => (
+            <article
+              className="df-blog-card"
+              key={article.slug}
+            >
+              <Link href={`/blog/${article.slug}`}>
+                <Image
+                  src={article.image}
+                  alt={article.title}
+                  width={700}
+                  height={450}
+                />
+              </Link>
+
+              <div className="df-blog-card-content">
+
+                <p className="df-book-category">
+                  {article.category}
+                </p>
+
+                <h2>
+                  <Link href={`/blog/${article.slug}`}>
+                    {article.title}
+                  </Link>
+                </h2>
+
+                <p>{article.description}</p>
+
+                <div className="df-blog-card-footer">
+                  <span>
+                    <Clock size={15} />
+                    {article.readingTime}
+                  </span>
+
+                  <Link
+                    href={`/blog/${article.slug}`}
+                    aria-label={`Ler ${article.title}`}
+                  >
+                    <ArrowUpRight size={24} />
+                  </Link>
+                </div>
+
+              </div>
+            </article>
+          ))}
+
+        </div>
+
+      </div>
     </main>
   );
 }
