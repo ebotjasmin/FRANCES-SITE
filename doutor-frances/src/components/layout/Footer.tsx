@@ -3,6 +3,9 @@ import Image from "next/image";
 import { whatsappLink, messages } from "../../lib/whatsapp";
 
 const links = [
+  { label: "Blog", href: "/blog" },
+  { label: "Política de privacidade", href: "/privacidade" },
+  { label: "Termos de uso", href: "/termos" },
   { label: "Cursos", href: "/#formacoes" },
   { label: "Conheça o professor", href: "/professor" },
   { label: "Materiais gratuitos", href: "/materiais" },
@@ -69,7 +72,7 @@ export default function Footer() {
         </div>
 
         <p className="border-t border-ivory/25 pt-5 text-sm text-ivory/75">
-          © Doutor Francês
+          © 2026 Doutor Francês. Todos os direitos reservados.
         </p>
       </div>
     </footer>

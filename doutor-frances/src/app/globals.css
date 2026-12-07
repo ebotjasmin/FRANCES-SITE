@@ -2013,3 +2013,82 @@ header {
   }
 }
 
+
+/* DrF - Legal and institutional pages */
+
+.df-legal-page {
+  max-width: 1000px;
+  margin: auto;
+  padding: 70px 25px;
+  color: #071b3d;
+}
+
+.df-legal-page h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1.05;
+  margin: 25px 0;
+}
+
+.df-legal-page section {
+  margin-top: 35px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #b58a3935;
+}
+
+.df-legal-page h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.df-legal-page p {
+  line-height: 1.9;
+  margin-bottom: 12px;
+}
+
+.df-legal-page section a {
+  color: #8c6828;
+  text-decoration: underline;
+}
+
+.df-not-found {
+  min-height: 75vh;
+  background: radial-gradient(
+    ellipse at top, #183457, #071b3d
+  );
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 25px;
+  gap: 20px;
+}
+
+.df-not-found p {
+  color: #d9b874;
+  letter-spacing: .2em;
+  font-size: 12px;
+}
+
+.df-not-found strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(7rem, 18vw, 13rem);
+  line-height: 1;
+  color: #d9b874;
+}
+
+.df-not-found h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.df-not-found a {
+  background: #d9b874;
+  color: #071b3d;
+  padding: 17px 30px;
+  margin-top: 20px;
+}
+

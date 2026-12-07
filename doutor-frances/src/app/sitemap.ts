@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/materiais/",
     "/loja/",
     "/blog/",
+    "/privacidade/",
+    "/termos/",
     "/modalidades/individual/",
     "/modalidades/em-grupo/",
     "/modalidades/conversacao/",

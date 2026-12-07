@@ -102,7 +102,7 @@ export default function EnrollmentForm() {
           E-mail
           <input
             name="email"
-            type="email"
+            type="email" maxLength={254}
             autoComplete="email"
             placeholder="Seu melhor e-mail"
             required
@@ -183,6 +183,12 @@ export default function EnrollmentForm() {
           <span>
             Autorizo o envio dos dados preenchidos pelo
             WhatsApp para atendimento da minha solicitação.
+            Consulte nossa{" "}
+            <a href="/privacidade/" target="_blank"
+               rel="noopener noreferrer"
+               className="underline">
+              Política de Privacidade
+            </a>.
           </span>
         </label>
 

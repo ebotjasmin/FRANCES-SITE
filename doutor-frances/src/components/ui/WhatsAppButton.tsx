@@ -7,7 +7,7 @@ import { whatsappLink, messages } from "../../lib/whatsapp";
 import { courses } from "../../data/courses";
 
 export default function WhatsAppButton() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
   const reduced = useReducedMotion();
 
   let message = messages.general;
