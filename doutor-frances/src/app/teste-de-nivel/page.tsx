@@ -186,10 +186,159 @@ const testes = {
 type Nivel = keyof typeof testes;
 const niveis = Object.keys(testes) as Nivel[];
 
-const perguntas = niveis.map((nivel) => ({
-  ...testes[nivel][0],
-  nivel,
-}));
+const extrasDrF = {
+  "A1": [
+    {
+      "frase": "Nous ___ étudiants.",
+      "pergunta": "Complete com o verbo être.",
+      "opcoes": [
+        "êtes",
+        "sommes",
+        "sont"
+      ],
+      "correta": 1,
+      "explicacao": "Nous sommes é a forma correta."
+    },
+    {
+      "frase": "J’ai ___ pomme.",
+      "pergunta": "Escolha o artigo correto.",
+      "opcoes": [
+        "une",
+        "un",
+        "des"
+      ],
+      "correta": 0,
+      "explicacao": "Pomme é um substantivo feminino."
+    }
+  ],
+  "A2": [
+    {
+      "frase": "Demain, je ___ travailler.",
+      "pergunta": "Complete com o futur proche.",
+      "opcoes": [
+        "vais",
+        "suis",
+        "ai"
+      ],
+      "correta": 0,
+      "explicacao": "O futur proche é formado por aller + infinitivo."
+    },
+    {
+      "frase": "Il reste du pain ? — Oui, il ___ reste.",
+      "pergunta": "Escolha o pronome correto.",
+      "opcoes": [
+        "y",
+        "le",
+        "en"
+      ],
+      "correta": 2,
+      "explicacao": "En substitui o complemento introduzido por du."
+    }
+  ],
+  "B1": [
+    {
+      "frase": "C’est le livre ___ je t’ai parlé.",
+      "pergunta": "Escolha o pronome relativo.",
+      "opcoes": [
+        "que",
+        "dont",
+        "où"
+      ],
+      "correta": 1,
+      "explicacao": "Parler de exige o pronome dont."
+    },
+    {
+      "frase": "Elle travaille depuis trois ans.",
+      "pergunta": "O que significa depuis?",
+      "opcoes": [
+        "A ação continua há três anos.",
+        "A ação terminou há três anos.",
+        "A ação começará em três anos."
+      ],
+      "correta": 0,
+      "explicacao": "Depuis indica aqui uma ação iniciada no passado que continua."
+    }
+  ],
+  "B2": [
+    {
+      "frase": "Il est parti sans que personne ne le ___.",
+      "pergunta": "Complete corretamente.",
+      "opcoes": [
+        "voit",
+        "verra",
+        "voie"
+      ],
+      "correta": 2,
+      "explicacao": "Sans que exige o subjuntivo."
+    },
+    {
+      "frase": "Faute de moyens, le projet a été abandonné.",
+      "pergunta": "Qual é a causa do abandono?",
+      "opcoes": [
+        "A falta de recursos.",
+        "O excesso de recursos.",
+        "A falta de interesse do público."
+      ],
+      "correta": 0,
+      "explicacao": "Faute de indica ausência ou insuficiência."
+    }
+  ],
+  "C1": [
+    {
+      "frase": "Force est de constater que les résultats sont insuffisants.",
+      "pergunta": "Qual é o sentido da expressão?",
+      "opcoes": [
+        "É impossível avaliar.",
+        "É necessário reconhecer.",
+        "É proibido concluir."
+      ],
+      "correta": 1,
+      "explicacao": "Force est de constater exprime uma constatação incontornável."
+    },
+    {
+      "frase": "Il s’en est fallu de peu que le projet échoue.",
+      "pergunta": "O que aconteceu?",
+      "opcoes": [
+        "O projeto fracassou.",
+        "O projeto nunca começou.",
+        "O projeto quase fracassou."
+      ],
+      "correta": 2,
+      "explicacao": "S’en falloir de peu indica que algo quase aconteceu."
+    }
+  ],
+  "C2": [
+    {
+      "frase": "Il a beau multiplier les promesses, nul ne s’y fie.",
+      "pergunta": "Qual interpretação é correta?",
+      "opcoes": [
+        "Apesar das promessas, ninguém confia nelas.",
+        "Todos acreditam nas promessas.",
+        "Ele deixou de fazer promessas."
+      ],
+      "correta": 0,
+      "explicacao": "Avoir beau exprime uma concessão."
+    },
+    {
+      "frase": "Peu s’en faut qu’on ne le tienne pour responsable.",
+      "pergunta": "Qual é o sentido da frase?",
+      "opcoes": [
+        "Ele foi absolvido.",
+        "Ele está perto de ser considerado responsável.",
+        "Sua responsabilidade é impossível."
+      ],
+      "correta": 1,
+      "explicacao": "Peu s’en faut exprime proximidade de uma situação."
+    }
+  ]
+};
+
+const perguntas = niveis.flatMap((nivel) =>
+  [...testes[nivel], ...extrasDrF[nivel]].map((questao) => ({
+    ...questao,
+    nivel,
+  }))
+);
 
 const descricoes = {
   A1: "Consigo me apresentar e usar expressões simples.",
@@ -209,14 +358,30 @@ export default function TesteDeNivelPage() {
   const atual = perguntas[etapa];
   const acertos = perguntas.filter((q, i) => respostas[i] === q.correta).length;
 
+  const desempenho = niveis.map((nivel) => {
+    const total = perguntas.filter(q => q.nivel === nivel).length;
+
+    const corretas = perguntas.filter(
+      (q, i) => q.nivel === nivel && respostas[i] === q.correta
+    ).length;
+
+    return {
+      nivel,
+      total,
+      corretas,
+      percentual: total ? Math.round(corretas / total * 100) : 0,
+    };
+  });
+
   let estimativa: Nivel | null = null;
-  for (const [i, questao] of perguntas.entries()) {
-    if (respostas[i] !== questao.correta) break;
-    estimativa = questao.nivel;
+
+  for (const item of desempenho) {
+    if (item.percentual < 80) break;
+    estimativa = item.nivel;
   }
 
   return (
-    <main className="mx-auto min-h-[65vh] max-w-3xl px-6 py-12 lg:py-20">
+    <main className="df-test-page mx-auto min-h-[65vh] max-w-3xl px-6 py-12 lg:py-20">
       <h1 className="font-display text-5xl leading-none md:text-7xl">
         {finalizado ? "Seu resultado" : "Teste seu francês"}
       </h1>
@@ -228,8 +393,42 @@ export default function TesteDeNivelPage() {
           </p>
           <p className="mt-3">Você acertou {acertos} de {perguntas.length} questões.</p>
           <p className="mt-2 text-navy/75">
-            São seis questões de leitura e gramática. Use o resultado como referência de prática.
+            Esta avaliação contém 30 questões de leitura, vocabulário e gramática. O resultado é indicativo e não substitui uma certificação oficial.
           </p>
+
+
+          <div className="df-test-report">
+            <p className="df-course-eyebrow">DIAGNÓSTICO DrF</p>
+            <h2>Seu desempenho por nível</h2>
+
+            {desempenho.map((item) => (
+              <div className="df-test-result" key={item.nivel}>
+                <div className="df-test-result-label">
+                  <strong>{item.nivel}</strong>
+                  <span>{item.corretas}/{item.total} — {item.percentual}%</span>
+                </div>
+                <div className="df-test-track">
+                  <div style={{ width: `${item.percentual}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="df-test-recommendation">
+            <p className="df-course-eyebrow">SEU PRÓXIMO PASSO</p>
+            <h2>Continue sua jornada.</h2>
+            <p>
+              {!estimativa
+                ? "Recomendamos começar pelos fundamentos do francês."
+                : "Desenvolva suas competências com uma formação adaptada ao seu nível e aos seus objetivos."}
+            </p>
+            <a
+              href={`/matricula?curso=${!estimativa ? "minicurso-acelerado" : "individual"}`}
+              className="df-course-cta"
+            >
+              Conhecer minha formação
+            </a>
+          </div>
 
           <fieldset className="mt-8">
             <legend className="mb-3 font-display text-3xl font-semibold">
@@ -263,7 +462,7 @@ export default function TesteDeNivelPage() {
             <summary className="cursor-pointer font-semibold">Ver correção comentada</summary>
             <ol className="mt-4 list-decimal space-y-4 pl-6">
               {perguntas.map((q, i) => (
-                <li key={q.nivel}>
+                <li key={`${q.nivel}-${i}`}>
                   <p lang="fr" className="font-semibold">{q.frase}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                     {respostas[i] === q.correta ? (

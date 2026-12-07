@@ -4,12 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
-import { whatsappLink, messages } from "../../lib/whatsapp";
+
 import { motion, AnimatePresence } from "framer-motion";
 
 const links = [
   { name: "Início", href: "/" },
-  { name: "Cursos", href: "/#cursos" },
+  { name: "Cursos", href: "/#escolha-seu-curso" },
   { name: "Método DrF", href: "/#metodo" },
   { name: "Materiais", href: "/materiais" },
   { name: "Loja", href: "/loja" },
@@ -75,7 +75,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
 
             <Link
-              href={whatsappLink(messages.enrollment) ?? "/#formacoes"} target="_blank" rel="noopener noreferrer"
+              href="/matricula"
               className="hidden sm:block bg-navy text-white px-6 py-3 font-display text-xl font-semibold hover:bg-gold-dark transition-colors duration-300"
             >
               Matricule-se
@@ -100,24 +100,27 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.35 }}
-              className="overflow-hidden min-[1150px]:hidden"
+              className="overflow-hidden min-[1150px]:hidden bg-[#071b3d] text-white"
             >
-              <div className="flex flex-col py-6">
+              <div className="flex flex-col px-6 py-7 max-h-[75dvh] overflow-y-auto">
+      <p className="text-[#d9b874] text-xs tracking-[0.18em] mb-5">
+        EXPLORE O DOUTOR FRANCÊS
+      </p>
                 {links.map((link) => (
                   <Link
                     key={link.name}
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="font-display text-2xl font-semibold py-3 border-b border-navy/10 hover:text-gold-dark"
+                    className="font-display text-2xl font-medium py-3 border-b border-white/10 hover:text-[#d9b874] transition-colors"
                   >
                     {link.name}
                   </Link>
                 ))}
 
                 <Link
-                  href={whatsappLink(messages.enrollment) ?? "/#formacoes"} target="_blank" rel="noopener noreferrer"
+                  href="/matricula"
                   onClick={() => setOpen(false)}
-                  className="bg-navy text-white text-center py-4 mt-5"
+                  className="bg-[#d9b874] text-[#071b3d] font-semibold text-center py-4 mt-6 rounded-sm"
                 >
                   Matricule-se
                 </Link>

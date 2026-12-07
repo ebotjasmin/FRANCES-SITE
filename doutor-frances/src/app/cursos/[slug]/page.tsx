@@ -61,9 +61,9 @@ export default async function CoursePage({ params }: Props) {
     .slice(0, 3);
 
   return (
-    <main>
+    <main className="df-course-page">
 
-      <section className="max-w-[1600px] mx-auto px-5 lg:px-10">
+      <section className="df-course-hero">
 
         <Link
           href="/#formacoes"
@@ -73,7 +73,7 @@ export default async function CoursePage({ params }: Props) {
           Voltar para os cursos
         </Link>
 
-        <div className="grid lg:grid-cols-2 gap-10 items-center pb-16">
+        <div className="df-course-hero-grid grid lg:grid-cols-2 gap-10 items-center pb-16">
 
           <div className="py-8 lg:pr-10">
 
@@ -101,10 +101,8 @@ export default async function CoursePage({ params }: Props) {
 
               {whatsapp ? (
                 <a
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-4 bg-navy text-white px-8 py-5 hover:bg-gold-dark transition-all duration-300"
+                  href={`/matricula?curso=${course.slug}`}
+                  className="df-course-cta inline-flex items-center gap-4 px-8 py-5"
                 >
                   Quero me matricular
                   <MessageCircle size={22} />
@@ -264,6 +262,63 @@ export default async function CoursePage({ params }: Props) {
 
         )}
 
+      </section>
+
+
+      <section className="df-course-benefits">
+        <p className="df-course-eyebrow">A EXPERIÊNCIA DrF</p>
+        <h2>Mais do que aprender francês.</h2>
+
+        <div className="df-benefits-grid">
+          {[
+            ["01", "Professor nativo", "Aprenda com quem tem o francês como língua materna."],
+            ["02", "Aulas ao vivo", "Interação direta com o professor durante as aulas."],
+            ["03", "Material didático", "Conteúdos direcionados aos objetivos da formação."],
+            ["04", "Acompanhamento", "Orientação durante o seu processo de aprendizagem."]
+          ].map(([number, title, description]) => (
+            <article key={number}>
+              <span>{number}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="df-enrollment">
+        <p className="df-course-eyebrow">MATRÍCULAS</p>
+        <h2>Seu próximo passo começa aqui.</h2>
+        <p>
+          Conheça os horários, valores e condições disponíveis
+          para a formação {course.title}.
+        </p>
+
+        <a
+          href={`/matricula?curso=${course.slug}`}
+          className="df-course-cta"
+        >
+          Consultar condições de matrícula
+          <ArrowUpRight size={20} />
+        </a>
+      </section>
+
+      <section className="df-course-faq">
+        <p className="df-course-eyebrow">FAQ</p>
+        <h2>Perguntas frequentes.</h2>
+
+        {[
+          ["As aulas são online?", "Sim. As aulas são realizadas online e ao vivo."],
+          ["Qual é o nível indicado?", course.level],
+          ["Quem ministra as aulas?", "Um professor nativo da língua francesa."],
+          ["Qual é a duração do curso?", "Consulte a equipe para conhecer a duração e os horários disponíveis."],
+          ["Quanto custa a formação?", "Entre em contato para consultar os valores e as condições de pagamento."],
+          ["Como faço minha matrícula?", "Clique no botão de matrícula para conversar com nossa equipe."]
+        ].map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
       </section>
 
       <section className="max-w-[1600px] mx-auto px-6 lg:px-10 py-20">

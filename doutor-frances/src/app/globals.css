@@ -785,3 +785,529 @@ header {
   }
 }
 
+
+
+/* DrF - Responsive Premium */
+
+.df-founder-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .df-founder {
+    padding: 70px 35px;
+  }
+
+  .df-founder-grid {
+    gap: 35px;
+  }
+
+  .df-founder-image {
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+  }
+
+  .df-founder-content h2 {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .df-landing {
+    min-height: 85svh;
+    padding: 70px 20px 85px;
+  }
+
+  .df-landing h1 {
+    font-size: clamp(2.8rem, 11vw, 4.5rem);
+    line-height: 1.05;
+  }
+
+  .df-landing-buttons {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+    gap: 14px;
+  }
+
+  .df-btn-primary,
+  .df-btn-secondary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .df-founder {
+    padding: 50px 25px;
+  }
+
+  .df-founder-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 500px;
+    margin-inline: auto;
+    gap: 40px;
+  }
+
+  .df-founder-image {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    outline-offset: 5px;
+  }
+
+  .df-founder-content h2 {
+    font-size: clamp(2.8rem, 10vw, 4rem);
+  }
+
+  .df-founder-content p {
+    font-size: 16px;
+  }
+
+  .df-founder-button {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* DrF - Course Premium Pages */
+
+.df-course-hero {
+  background: radial-gradient(
+    ellipse at top left,
+    #19375e,
+    #071b3d 75%
+  );
+  color: #ffffff;
+  padding: 0 clamp(22px, 6vw, 100px);
+}
+
+.df-course-hero-grid {
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+.df-course-hero h1 {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.df-course-hero p {
+  color: #dce4ef;
+}
+
+.df-course-hero .text-gold-dark {
+  color: #d9b874;
+}
+
+.df-course-hero .border-navy\/20 {
+  border-color: rgba(217,184,116,0.3);
+}
+
+.df-course-hero img {
+  border: 1px solid #d9b874;
+}
+
+.df-course-cta {
+  background: #d9b874;
+  color: #071b3d;
+  font-weight: 600;
+  border: 1px solid #d9b874;
+  transition: all 0.3s ease;
+}
+
+.df-course-cta:hover {
+  background: transparent;
+  color: #d9b874;
+}
+
+@media (max-width: 767px) {
+  .df-course-hero h1 {
+    font-size: clamp(2.8rem, 10vw, 4rem);
+  }
+
+  .df-course-hero-grid {
+    gap: 25px;
+  }
+
+  .df-course-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+
+/* DrF - Commercial Course Sections */
+
+.df-course-benefits,
+.df-course-faq {
+  padding: 80px clamp(22px, 7vw, 120px);
+  background: #faf7f0;
+  color: #071b3d;
+}
+
+.df-course-eyebrow {
+  color: #b58a39;
+  font-size: 12px;
+  letter-spacing: .2em;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.df-course-benefits h2,
+.df-enrollment h2,
+.df-course-faq h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 35px;
+}
+
+.df-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.df-benefits-grid article {
+  border-top: 1px solid #b58a39;
+  padding: 25px 0;
+}
+
+.df-benefits-grid span {
+  font-family: var(--font-display);
+  font-size: 38px;
+  color: #b58a39;
+}
+
+.df-benefits-grid h3 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin: 15px 0;
+}
+
+.df-benefits-grid p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.df-enrollment {
+  text-align: center;
+  padding: 90px 25px;
+  background: radial-gradient(ellipse at top, #19375e, #071b3d);
+  color: white;
+}
+
+.df-enrollment > p:not(.df-course-eyebrow) {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  line-height: 1.8;
+  color: #dce4ef;
+}
+
+.df-enrollment .df-course-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 18px 28px;
+}
+
+.df-course-faq details {
+  border-bottom: 1px solid #071b3d30;
+  padding: 22px 0;
+}
+
+.df-course-faq summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.df-course-faq details p {
+  padding: 18px 0 0;
+  line-height: 1.8;
+  color: #40516a;
+}
+
+@media (max-width: 1023px) {
+  .df-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .df-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-course-benefits,
+  .df-course-faq,
+  .df-enrollment {
+    padding: 50px 24px;
+  }
+
+  .df-course-faq summary {
+    font-size: 22px;
+  }
+}
+
+
+/* DrF - Enrollment System */
+
+.df-matricula {
+  background: #faf7f0;
+  color: #071b3d;
+}
+
+.df-matricula-hero {
+  background: radial-gradient(
+    ellipse at top,
+    #19375e,
+    #071b3d 80%
+  );
+  text-align: center;
+  padding: 85px 25px;
+  color: white;
+}
+
+.df-matricula-hero p {
+  color: #d9b874;
+  letter-spacing: .2em;
+  font-size: 12px;
+}
+
+.df-matricula-hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 1.05;
+  margin: 25px 0;
+}
+
+.df-matricula-hero span {
+  color: #d9b874;
+  font-size: 19px;
+}
+
+.df-matricula-grid {
+  max-width: 1300px;
+  margin: auto;
+  padding: 80px 30px;
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.df-matricula-info {
+  padding-top: 30px;
+}
+
+.df-matricula-info h2,
+.df-matricula-form h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+.df-matricula-info > p {
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.df-matricula-benefit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid #071b3d20;
+}
+
+.df-matricula-benefit svg {
+  color: #b58a39;
+  flex-shrink: 0;
+}
+
+.df-matricula-form {
+  background: white;
+  padding: 40px;
+  border: 1px solid #b58a3940;
+  box-shadow: 0 15px 60px #071b3d0d;
+}
+
+.df-matricula-form > p {
+  margin-bottom: 25px;
+}
+
+.df-matricula-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.df-matricula-form input:not([type="checkbox"]),
+.df-matricula-form select,
+.df-matricula-form textarea {
+  width: 100%;
+  border: 1px solid #071b3d30;
+  background: #faf7f0;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 400;
+  border-radius: 3px;
+  color: #071b3d;
+}
+
+.df-matricula-form input:focus,
+.df-matricula-form select:focus,
+.df-matricula-form textarea:focus {
+  outline: 2px solid #b58a39;
+  outline-offset: 1px;
+}
+
+.df-matricula-form .df-matricula-consent {
+  flex-direction: row;
+  align-items: flex-start;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.df-matricula-consent input {
+  accent-color: #071b3d;
+  margin-top: 5px;
+}
+
+.df-matricula-form button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: #071b3d;
+  color: white;
+  width: 100%;
+  padding: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .3s;
+}
+
+.df-matricula-form button:hover {
+  background: #8c6828;
+}
+
+.df-matricula-form small {
+  display: block;
+  margin-top: 20px;
+  color: #536078;
+  line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+  .df-matricula-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 40px 22px;
+  }
+
+  .df-matricula-form {
+    padding: 25px;
+  }
+
+  .df-matricula-hero {
+    padding: 60px 22px;
+  }
+}
+
+
+/* DrF - Language Assessment */
+
+.df-test-page h1 {
+  color: #071b3d;
+}
+
+.df-test-page form {
+  background: white;
+  padding: clamp(20px, 5vw, 45px);
+  border: 1px solid #b58a3940;
+  box-shadow: 0 15px 50px #071b3d0d;
+}
+
+.df-test-page form fieldset label {
+  border: 1px solid #071b3d25;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+  transition: background .2s, border-color .2s;
+}
+
+.df-test-page form fieldset label:has(input:checked) {
+  background: #b58a3915;
+  border-color: #b58a39;
+}
+
+.df-test-report {
+  margin: 35px 0;
+  padding: clamp(20px, 5vw, 35px);
+  background: white;
+  border: 1px solid #b58a3940;
+}
+
+.df-test-report h2,
+.df-test-recommendation h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+.df-test-result {
+  margin: 22px 0;
+}
+
+.df-test-result-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.df-test-track {
+  height: 9px;
+  background: #071b3d15;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.df-test-track > div {
+  height: 100%;
+  background: linear-gradient(90deg, #b58a39, #d9b874);
+  border-radius: 10px;
+}
+
+.df-test-recommendation {
+  background: #071b3d;
+  color: white;
+  padding: 35px 25px;
+  text-align: center;
+  margin: 35px 0;
+}
+
+.df-test-recommendation p {
+  line-height: 1.7;
+}
+
+.df-test-recommendation .df-course-cta {
+  display: inline-flex;
+  justify-content: center;
+  padding: 16px 24px;
+  margin-top: 25px;
+}
+
