@@ -155,6 +155,38 @@ export default function Method() {
         </motion.div>
 
       </div>
+
+      <div className="mx-auto max-w-[1600px] px-6 pb-16 lg:px-12">
+        <div className="grid gap-8 border-t border-white/25 pt-8 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h3 id="exemplo-aula-drf" className="font-display text-4xl leading-tight text-white">
+              Como é uma aula na prática?
+            </h3>
+            <p className="mt-4 text-ivory/80">
+              Nesta atividade, você vai aprender a pedir um café e perguntar o preço em francês.
+            </p>
+          </div>
+
+          <div className="bg-white p-6 text-[#0B1736] sm:p-8">
+            <blockquote className="border-l-2 border-[#C92F46] pl-4">
+              <p lang="fr" className="font-display text-2xl font-semibold">
+                « Bonjour, je voudrais un café, s’il vous plaît. »
+              </p>
+              <p className="mt-2">Olá, eu gostaria de um café, por favor.</p>
+            </blockquote>
+
+            <ol className="mt-6 list-decimal space-y-3 pl-5">
+              <li>Ouça o diálogo e identifique como o cliente faz o pedido.</li>
+              <li>Troque o café por outra bebida e pergunte o preço ao professor.</li>
+              <li>Receba uma correção de pronúncia e repita o pedido com suas próprias palavras.</li>
+            </ol>
+
+            <a href="/materiais" className="mt-6 inline-block font-semibold underline underline-offset-4">
+              Praticar com os materiais gratuitos
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

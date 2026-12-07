@@ -41,7 +41,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-7 mt-10">
 
             <Link
-              href="#cursos"
+              href="#escolha-seu-curso"
               className="bg-navy text-white font-display text-xl lg:text-2xl font-semibold px-7 py-4 hover:bg-gold-dark hover:-translate-y-1 transition-all duration-300"
             >
               Conheça os cursos

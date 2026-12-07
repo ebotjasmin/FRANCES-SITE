@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <div className="df-course-videos">
+      <div id="escolha-seu-curso" className="df-course-videos scroll-mt-24">
         <Courses />
       </div>
       <div className="df-course-catalog">

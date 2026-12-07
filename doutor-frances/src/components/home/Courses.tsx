@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { whatsappLink, messages } from "../../lib/whatsapp";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Play, X, ArrowUpRight } from "lucide-react";
@@ -18,7 +17,7 @@ const courses = [
     title: "Em grupo",
     image: "/images/cursos/grupo.jpg",
     video: "/videos/grupo.mp4",
-    description: "Aprenda e evolua junto com outros alunos.",
+    description: "Aulas ao vivo em grupo, gravações para revisão e acompanhamento do professor.",
   },
   {
     title: "Conversação",
@@ -38,13 +37,10 @@ function CourseCard({
   onPlay: () => void;
 }) {
   const [imageError, setImageError] = useState(false);
+  const rotas: Record<string, string> = {"Individual": "individual", "Em grupo": "em-grupo", "Conversação": "conversacao"};
 
-  const oferta =
-    course.title === "Conversação"
-      ? "/cursos/conversacao"
-      : whatsappLink(course.title === "Individual" ? messages.individual : messages.group)
-        ?? "/contato";
-  const abreWhatsApp = oferta.startsWith("https://wa.me/");
+
+
 
   const reduced = useReducedMotion();
 
@@ -101,10 +97,8 @@ function CourseCard({
       </p>
 
       <Link
-        href={oferta}
-        target={abreWhatsApp ? "_blank" : undefined}
-        rel={abreWhatsApp ? "noopener noreferrer" : undefined}
-        aria-label={`Saiba mais: ${course.title}`}
+        href={"/modalidades/" + rotas[course.title]}
+        aria-label={"Como funciona: " + course.title}
         className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-navy font-semibold hover:text-gold-dark"
       >
         Saiba mais <ArrowUpRight size={17} aria-hidden="true" />
