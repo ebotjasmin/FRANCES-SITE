@@ -14,6 +14,8 @@ export default function Hero() {
         <video
           className="df-landing-video"
           src="/videos/france.mp4"
+          poster="/videos/france-poster.webp"
+          preload="metadata"
           autoPlay
           muted
           loop

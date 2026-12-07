@@ -34,7 +34,7 @@ export default function Navbar() {
           >
         <span className="relative inline-block h-[60px] w-[108px] shrink-0 overflow-hidden rounded-sm bg-white align-middle">
           <Image
-            src="/images/logo/drf.png"
+            src="/images/logo/drf.webp"
             alt="Doutor Francês — Início"
             width={1254}
             height={1254}

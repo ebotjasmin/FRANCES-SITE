@@ -15,7 +15,7 @@ export const courses = [
     title: "Preparatório TCF",
     category: "Certificações",
     slug: "preparatorio-tcf",
-    image: "/images/formacoes/tcf.jpg",
+    image: "/images/formacoes/tcf.webp",
     level: "A1 — C2",
     description:
       "Desenvolva as competências exigidas no TCF e prepare-se com exercícios direcionados e simulados.",
@@ -25,7 +25,7 @@ export const courses = [
     title: "Preparatório DELF",
     category: "Certificações",
     slug: "preparatorio-delf",
-    image: "/images/formacoes/delf.jpg",
+    image: "/images/formacoes/delf.webp",
     level: "A1 — B2",
     description:
       "Prepare-se para conquistar sua certificação internacional de francês com acompanhamento personalizado.",
@@ -35,7 +35,7 @@ export const courses = [
     title: "Clube de Conversação",
     category: "Conversação",
     slug: "conversacao",
-    image: "/images/formacoes/conversacao.jpg",
+    image: "/images/formacoes/conversacao.webp",
     level: "A2 — C2",
     description:
       "Um espaço dedicado à prática oral, à pronúncia e ao desenvolvimento da confiança para falar francês.",
@@ -45,7 +45,7 @@ export const courses = [
     title: "Francês para Crianças",
     category: "Infantil e juvenil",
     slug: "frances-para-criancas",
-    image: "/images/formacoes/criancas.jpg",
+    image: "/images/formacoes/criancas.webp",
     level: "Iniciante",
     description:
       "Uma descoberta divertida do francês através de histórias, músicas, jogos e atividades interativas.",
@@ -55,7 +55,7 @@ export const courses = [
     title: "Francês para Adolescentes",
     category: "Infantil e juvenil",
     slug: "frances-para-adolescentes",
-    image: "/images/formacoes/adolescentes.jpg",
+    image: "/images/formacoes/adolescentes.webp",
     level: "A1 — B2",
     description:
       "Aulas dinâmicas conectadas aos interesses dos jovens, à vida escolar e aos projetos de intercâmbio.",
@@ -65,7 +65,7 @@ export const courses = [
     title: "Francês para Imigração",
     category: "Imigração",
     slug: "frances-para-imigracao",
-    image: "/images/formacoes/imigracao.jpg",
+    image: "/images/formacoes/imigracao.webp",
     level: "Formação intensiva",
     description:
       "Prepare-se para viver, trabalhar e se integrar em um país francófono com uma formação intensiva.",
@@ -75,7 +75,7 @@ export const courses = [
     title: "Minicurso Acelerado",
     category: "Intensivos",
     slug: "minicurso-acelerado",
-    image: "/images/formacoes/acelerado.jpg",
+    image: "/images/formacoes/acelerado.webp",
     level: "Iniciante",
     description:
       "Aprenda os fundamentos essenciais da língua francesa em um programa compacto e objetivo.",
@@ -85,7 +85,7 @@ export const courses = [
     title: "Francês para Viagens",
     category: "Viagens",
     slug: "frances-para-viagens",
-    image: "/images/formacoes/viagens.jpg",
+    image: "/images/formacoes/viagens.webp",
     level: "Todos os níveis",
     description:
       "Viaje com mais autonomia e aprenda a se comunicar em aeroportos, hotéis, restaurantes e transportes.",
@@ -95,7 +95,7 @@ export const courses = [
     title: "Francês para Negócios",
     category: "Profissional",
     slug: "frances-para-negocios",
-    image: "/images/formacoes/negocios.jpg",
+    image: "/images/formacoes/negocios.webp",
     level: "A2 — C2",
     description:
       "Desenvolva seu francês profissional para reuniões, entrevistas, apresentações e negociações.",

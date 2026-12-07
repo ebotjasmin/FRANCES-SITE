@@ -9,19 +9,19 @@ import { Play, X, ArrowUpRight } from "lucide-react";
 const courses = [
   {
     title: "Individual",
-    image: "/images/cursos/individual.jpg",
+    image: "/images/cursos/individual.webp",
     video: "/videos/individual.mp4",
     description: "Aulas personalizadas para o seu objetivo.",
   },
   {
     title: "Em grupo",
-    image: "/images/cursos/grupo.jpg",
+    image: "/images/cursos/grupo.webp",
     video: "/videos/grupo.mp4",
     description: "Aulas ao vivo em grupo, gravações para revisão e acompanhamento do professor.",
   },
   {
     title: "Conversação",
-    image: "/images/cursos/conversacao.jpg",
+    image: "/images/cursos/conversacao.webp",
     video: "/videos/conversacao.mp4",
     description: "Desenvolva confiança para falar francês.",
   },

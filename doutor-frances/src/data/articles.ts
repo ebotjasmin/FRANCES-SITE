@@ -5,7 +5,7 @@ export const articles = [
     category: "Primeiros passos",
     level: "A1",
     readingTime: "3 min",
-    image: "/images/formacoes/acelerado.jpg",
+    image: "/images/formacoes/acelerado.webp",
     description:
       "Aprenda a se apresentar em francês e descubra como dar seus primeiros passos.",
     sections: [
@@ -32,7 +32,7 @@ export const articles = [
     category: "Vocabulário",
     level: "A1",
     readingTime: "3 min",
-    image: "/images/formacoes/viagens.jpg",
+    image: "/images/formacoes/viagens.webp",
     description:
       "Conheça expressões utilizadas nas conversas do cotidiano.",
     sections: [
@@ -66,7 +66,7 @@ export const articles = [
     category: "Aprendizagem",
     level: "Todos os níveis",
     readingTime: "3 min",
-    image: "/images/cursos/individual.jpg",
+    image: "/images/cursos/individual.webp",
     description:
       "Construa uma rotina simples e consistente de aprendizagem.",
     sections: [
@@ -94,7 +94,7 @@ export const articles = [
     category: "Certificações",
     level: "A1 — C2",
     readingTime: "3 min",
-    image: "/images/formacoes/tcf.jpg",
+    image: "/images/formacoes/tcf.webp",
     description:
       "Entenda as principais diferenças entre duas certificações de francês.",
     sections: [
