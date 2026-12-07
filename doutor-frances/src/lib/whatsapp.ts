@@ -1,5 +1,4 @@
-export const whatsappNumber =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
+export const whatsappNumber = "5593999783017";
 
 export function whatsappLink(message: string) {
   const number = whatsappNumber.replace(/\D/g, "");
