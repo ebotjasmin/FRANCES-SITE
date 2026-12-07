@@ -1311,3 +1311,460 @@ header {
   margin-top: 25px;
 }
 
+
+/* DrF - Premium Book Collection */
+
+.df-books-section {
+  background: #faf7f0;
+  color: #071b3d;
+  padding: 90px clamp(22px, 6vw, 100px);
+}
+
+.df-books-heading {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 65px;
+}
+
+.df-books-heading h1,
+.df-books-heading h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+.df-books-heading > p:last-child {
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+.df-books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.df-book-card {
+  border: 1px solid #b58a3930;
+  background: white;
+}
+
+.df-book-visual,
+.df-book-detail-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 25px;
+  background: radial-gradient(
+    ellipse at center,
+    #e7e0d3,
+    #f5f1e9
+  );
+}
+
+.df-book-cover {
+  width: min(250px, 100%);
+  aspect-ratio: 3/4;
+  padding: 25px;
+  border-left: 7px solid #b58a39;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  box-shadow: 12px 18px 30px #071b3d35;
+  transition: transform .4s ease;
+}
+
+.df-book-visual:hover .df-book-cover {
+  transform: translateY(-8px) rotate(-2deg);
+}
+
+.df-book-edition,
+.df-book-author {
+  color: #d9b874;
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+.df-book-symbol {
+  display: flex;
+  justify-content: center;
+  color: #d9b874;
+}
+
+.df-book-cover h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 35px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.df-book-cover p {
+  color: #d9b874;
+  font-size: 12px;
+}
+
+.df-book-info {
+  padding: 30px;
+}
+
+.df-book-category {
+  color: #8c6828;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.df-book-info h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.df-book-info p {
+  line-height: 1.8;
+}
+
+.df-book-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 16px 24px;
+  background: #071b3d;
+  color: white;
+  margin-top: 25px;
+  transition: background .3s ease;
+}
+
+.df-book-link:hover {
+  background: #8c6828;
+}
+
+.df-books-footer {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.df-book-page {
+  background: #faf7f0;
+  color: #071b3d;
+  padding: 40px clamp(22px, 6vw, 100px) 80px;
+}
+
+.df-book-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.df-book-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.df-book-detail-visual {
+  min-height: 470px;
+}
+
+.df-book-detail-visual .df-book-cover {
+  width: min(300px, 100%);
+}
+
+.df-book-detail-info h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1.05;
+}
+
+.df-book-detail-info p {
+  margin-top: 20px;
+  line-height: 1.8;
+}
+
+.df-book-subtitle {
+  color: #8c6828;
+  font-style: italic;
+  font-size: 22px;
+}
+
+.df-book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.df-book-meta span {
+  border: 1px solid #b58a3960;
+  padding: 10px 16px;
+}
+
+.df-book-chapters {
+  max-width: 1100px;
+  margin: 80px auto 0;
+}
+
+.df-book-chapters h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 30px;
+}
+
+.df-book-chapters > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.df-book-chapters article {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #b58a3930;
+}
+
+.df-book-chapters svg {
+  color: #b58a39;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .df-books-grid,
+  .df-book-detail,
+  .df-book-chapters > div {
+    grid-template-columns: 1fr;
+  }
+
+  .df-books-section {
+    padding: 55px 22px;
+  }
+
+  .df-book-detail {
+    gap: 30px;
+  }
+
+  .df-book-detail-visual {
+    min-height: 0;
+  }
+
+  .df-book-link {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-book-cover {
+    transition: none;
+  }
+
+  .df-book-visual:hover .df-book-cover {
+    transform: none;
+  }
+}
+
+
+/* DrF - Digital Library */
+
+.df-library-page {
+  background: #faf7f0;
+  color: #071b3d;
+}
+
+.df-library {
+  max-width: 1450px;
+  margin: auto;
+  padding: 60px clamp(20px, 5vw, 70px);
+}
+
+.df-library-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.df-library-search {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 22px;
+  background: white;
+  border: 1px solid #b58a3950;
+}
+
+.df-library-search svg {
+  color: #b58a39;
+  flex-shrink: 0;
+}
+
+.df-library-search input {
+  width: 100%;
+  background: transparent;
+  font-size: 16px;
+}
+
+.df-library-levels,
+.df-library-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.df-library-levels button,
+.df-library-categories button {
+  padding: 12px 20px;
+  border: 1px solid #071b3d30;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.df-library-levels button.active,
+.df-library-categories button.active {
+  background: #071b3d;
+  border-color: #071b3d;
+  color: white;
+}
+
+.df-library-levels button:hover,
+.df-library-categories button:hover {
+  border-color: #b58a39;
+}
+
+.df-library-count {
+  margin-bottom: 25px;
+  color: #536078;
+}
+
+.df-library-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: start;
+}
+
+.df-library-card {
+  min-width: 0;
+  background: white;
+  padding: 28px;
+  border: 1px solid #b58a3935;
+  transition: box-shadow .3s ease;
+}
+
+.df-library-card:hover {
+  box-shadow: 0 10px 35px #071b3d12;
+}
+
+.df-library-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  color: #b58a39;
+}
+
+.df-library-card-top span {
+  background: #071b3d;
+  color: #d9b874;
+  padding: 12px 18px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.df-library-card h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.df-library-card > details {
+  margin-top: 25px;
+  border-top: 1px solid #b58a3940;
+  padding-top: 20px;
+}
+
+.df-library-card summary {
+  cursor: pointer;
+  color: #8c6828;
+  font-weight: 600;
+}
+
+.df-library-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 25px;
+  line-height: 1.7;
+}
+
+.df-library-lesson p {
+  margin-top: 5px;
+}
+
+.df-library-exercise {
+  background: #faf7f0;
+  border-left: 3px solid #b58a39;
+  padding: 18px;
+}
+
+.df-library-exercise details {
+  margin-top: 15px;
+}
+
+.df-library-cta {
+  margin-top: 70px;
+  background: #071b3d;
+  color: white;
+  text-align: center;
+  padding: 50px 25px;
+}
+
+.df-library-cta > svg {
+  color: #d9b874;
+  margin: 0 auto 20px;
+}
+
+.df-library-cta h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 20px;
+}
+
+.df-library-cta .df-book-link {
+  background: #d9b874;
+  color: #071b3d;
+}
+
+@media (max-width: 1023px) {
+  .df-library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .df-library-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-library-card {
+    padding: 22px;
+  }
+
+  .df-library-levels button,
+  .df-library-categories button {
+    padding: 10px 13px;
+  }
+}
+
