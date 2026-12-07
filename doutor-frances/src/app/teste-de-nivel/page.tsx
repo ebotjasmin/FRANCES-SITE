@@ -186,121 +186,181 @@ const testes = {
 type Nivel = keyof typeof testes;
 const niveis = Object.keys(testes) as Nivel[];
 
+const perguntas = niveis.map((nivel) => ({
+  ...testes[nivel][0],
+  nivel,
+}));
 
-const perguntas = niveis.flatMap((nivel) =>
-  testes[nivel].map((questao) => ({ ...questao, nivel }))
-);
-
+const descricoes = {
+  A1: "Consigo me apresentar e usar expressões simples.",
+  A2: "Consigo falar sobre minha rotina e resolver situações comuns.",
+  B1: "Consigo contar experiências e explicar meus planos.",
+  B2: "Consigo conversar com autonomia e defender opiniões.",
+  C1: "Consigo usar o francês com flexibilidade em situações complexas.",
+  C2: "Consigo compreender e expressar nuances com precisão.",
+} satisfies Record<Nivel, string>;
 
 export default function TesteDeNivelPage() {
+  const [etapa, setEtapa] = useState(0);
   const [respostas, setRespostas] = useState<Record<number, number>>({});
   const [finalizado, setFinalizado] = useState(false);
+  const [nivelEscolhido, setNivelEscolhido] = useState("");
 
-  const acertos = perguntas.filter(
-    (questao, i) => respostas[i] === questao.correta
-  ).length;
+  const atual = perguntas[etapa];
+  const acertos = perguntas.filter((q, i) => respostas[i] === q.correta).length;
 
   let estimativa: Nivel | null = null;
-  for (const nivel of niveis) {
-    const acertosNoNivel = perguntas.filter(
-      (questao, i) => questao.nivel === nivel && respostas[i] === questao.correta
-    ).length;
-
-    if (acertosNoNivel < 2) break;
-    estimativa = nivel;
+  for (const [i, questao] of perguntas.entries()) {
+    if (respostas[i] !== questao.correta) break;
+    estimativa = questao.nivel;
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12 lg:py-20">
+    <main className="mx-auto min-h-[65vh] max-w-3xl px-6 py-12 lg:py-20">
       <h1 className="font-display text-5xl leading-none md:text-7xl">
-        {finalizado ? "Seu resultado" : "Qual é o seu nível de francês?"}
+        {finalizado ? "Seu resultado" : "Teste seu francês"}
       </h1>
 
       {finalizado ? (
-        <section className="mt-8" aria-label="Resultado do teste">
-          <p className="font-display text-4xl font-semibold text-gold-dark">
-            {estimativa ? `Nível estimado ${estimativa}` : "Recomendação inicial A1"}
+        <section className="mt-8">
+          <p className="font-display text-3xl font-semibold text-gold-dark">
+            {estimativa ? `Estimativa inicial · ${estimativa}` : "Sugestão inicial · Comece pelo A1"}
           </p>
-          <p className="mt-3 text-lg">
-            Você acertou {acertos} de {perguntas.length} questões.
-          </p>
+          <p className="mt-3">Você acertou {acertos} de {perguntas.length} questões.</p>
           <p className="mt-2 text-navy/75">
-            A estimativa considera suas respostas de gramática e compreensão escrita.
+            São seis questões de leitura e gramática. Use o resultado como referência de prática.
           </p>
 
-          <h2 className="mt-10 font-display text-3xl">Correção comentada</h2>
-          <ol className="mt-4 list-decimal space-y-5 pl-6">
-            {perguntas.map((questao, i) => (
-              <li key={i} className="border-b border-navy/20 pb-5">
-                <p lang="fr" className="font-semibold">{questao.frase}</p>
-                <p>{questao.pergunta}</p>
-                <p className="mt-2">Sua resposta: {questao.opcoes[respostas[i]]}</p>
-                <p>Resposta correta: {questao.opcoes[questao.correta]}</p>
-                <p className="mt-1 text-navy/75">{questao.explicacao}</p>
-              </li>
+          <fieldset className="mt-8">
+            <legend className="mb-3 font-display text-3xl font-semibold">
+              Qual nível melhor descreve seu francês hoje?
+            </legend>
+            {niveis.map((nivel) => (
+              <label key={nivel} className="flex min-h-11 items-center gap-3">
+                <input
+                  type="radio"
+                  name="nivel-escolhido"
+                  checked={nivelEscolhido === nivel}
+                  onChange={() => setNivelEscolhido(nivel)}
+                  className="accent-navy"
+                />
+                <span><strong>{nivel}</strong> · {descricoes[nivel]}</span>
+              </label>
             ))}
-          </ol>
+            <label className="flex min-h-11 items-center gap-3">
+              <input
+                type="radio"
+                name="nivel-escolhido"
+                checked={nivelEscolhido === "indefinido"}
+                onChange={() => setNivelEscolhido("indefinido")}
+                className="accent-navy"
+              />
+              Ainda não sei meu nível
+            </label>
+          </fieldset>
+
+          <details className="mt-8 border-y border-navy/25 py-4">
+            <summary className="cursor-pointer font-semibold">Ver correção comentada</summary>
+            <ol className="mt-4 list-decimal space-y-4 pl-6">
+              {perguntas.map((q, i) => (
+                <li key={q.nivel}>
+                  <p lang="fr" className="font-semibold">{q.frase}</p>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    {respostas[i] === q.correta ? (
+                      <span className="font-semibold text-green-700">
+                        <span aria-hidden="true">✓</span> Correta
+                      </span>
+                    ) : (
+                      <span className="font-semibold text-red-700">
+                        <span aria-hidden="true">✗</span> Incorreta
+                      </span>
+                    )}
+                    <p>Sua resposta: {q.opcoes[respostas[i]]}</p>
+                  </div>
+                  <p>Resposta correta: {q.opcoes[q.correta]}</p>
+                  <p className="text-navy/75">{q.explicacao}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
 
           <button
             type="button"
+            className="mt-6 underline underline-offset-4"
             onClick={() => {
+              setEtapa(0);
               setRespostas({});
+              setNivelEscolhido("");
               setFinalizado(false);
               window.scrollTo(0, 0);
             }}
-            className="mt-8 underline underline-offset-4"
           >
             Refazer teste
           </button>
         </section>
       ) : (
-        <>
-          <p className="mt-5 text-lg text-navy/80">
-            Responda a {perguntas.length} questões e veja o resultado na hora.
-          </p>
+        <form
+          className="mt-8"
+          onSubmit={(evento) => {
+            evento.preventDefault();
+            if (respostas[etapa] === undefined) return;
 
-          <form
-            className="mt-8"
-            onSubmit={(evento) => {
-              evento.preventDefault();
-              if (Object.keys(respostas).length !== perguntas.length) return;
+            if (etapa === perguntas.length - 1) {
               setFinalizado(true);
               window.scrollTo(0, 0);
-            }}
-          >
-            {perguntas.map((questao, i) => (
-              <fieldset key={i} className="mb-6 border-b border-navy/20 pb-5">
-                <legend className="mb-3">
-                  <span className="block font-display text-2xl font-semibold">
-                    {i + 1}. <span lang="fr">{questao.frase}</span>
-                  </span>
-                  <span>{questao.pergunta}</span>
-                </legend>
+            } else {
+              setEtapa(etapa + 1);
+            }
+          }}
+        >
+          <p aria-live="polite" className="mb-2 font-semibold text-gold-dark">
+            {etapa + 1} de {perguntas.length}
+          </p>
+          <progress
+            aria-label="Pergunta atual"
+            value={etapa + 1}
+            max={perguntas.length}
+            className="mb-7 w-full accent-navy"
+          />
 
-                {questao.opcoes.map((opcao, j) => (
-                  <label key={opcao} className="flex min-h-11 cursor-pointer items-center gap-3">
-                    <input
-                      type="radio"
-                      name={`questao-${i}`}
-                      checked={respostas[i] === j}
-                      onChange={() => setRespostas((atuais) => ({ ...atuais, [i]: j }))}
-                      className="accent-navy"
-                      required
-                    />
-                    {opcao}
-                  </label>
-                ))}
-              </fieldset>
+          <fieldset key={etapa}>
+            <legend className="mb-4">
+              <span lang="fr" className="block font-display text-3xl font-semibold">
+                {atual.frase}
+              </span>
+              <span className="mt-2 block">{atual.pergunta}</span>
+            </legend>
+
+            {atual.opcoes.map((opcao, i) => (
+              <label key={opcao} className="flex min-h-12 cursor-pointer items-center gap-3 border-b border-navy/15 py-2">
+                <input
+                  type="radio"
+                  name={"questao-" + etapa}
+                  checked={respostas[etapa] === i}
+                  onChange={() => setRespostas((r) => ({ ...r, [etapa]: i }))}
+                  className="accent-navy"
+                  required
+                />
+                {opcao}
+              </label>
             ))}
+          </fieldset>
 
-            <p aria-live="polite" className="mb-4 text-sm text-navy/75">
-              {Object.keys(respostas).length} de {perguntas.length} respondidas
-            </p>
-            <button type="submit" className="bg-navy px-5 py-3 text-white hover:bg-gold-dark">
-              Ver meu resultado
+          <div className="mt-6 flex flex-wrap items-center gap-5">
+            {etapa > 0 && (
+              <button type="button" onClick={() => setEtapa(etapa - 1)}
+                className="underline underline-offset-4">
+                Voltar
+              </button>
+            )}
+            <button
+              type="submit"
+              className="bg-navy px-6 py-3 font-medium text-white hover:bg-gold-dark"
+            >
+              {etapa === perguntas.length - 1 ? "Ver resultado" : "Próxima pergunta"}
             </button>
-          </form>
-        </>
+          </div>
+        </form>
       )}
     </main>
   );

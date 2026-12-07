@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { whatsappLink, messages } from "../../lib/whatsapp";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Play, X, ArrowUpRight } from "lucide-react";
@@ -37,6 +38,14 @@ function CourseCard({
   onPlay: () => void;
 }) {
   const [imageError, setImageError] = useState(false);
+
+  const oferta =
+    course.title === "Conversação"
+      ? "/cursos/conversacao"
+      : whatsappLink(course.title === "Individual" ? messages.individual : messages.group)
+        ?? "/contato";
+  const abreWhatsApp = oferta.startsWith("https://wa.me/");
+
   const reduced = useReducedMotion();
 
   return (
@@ -90,6 +99,16 @@ function CourseCard({
       <p className="text-navy/75 text-base mt-2">
         {course.description}
       </p>
+
+      <Link
+        href={oferta}
+        target={abreWhatsApp ? "_blank" : undefined}
+        rel={abreWhatsApp ? "noopener noreferrer" : undefined}
+        aria-label={`Saiba mais: ${course.title}`}
+        className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-navy font-semibold hover:text-gold-dark"
+      >
+        Saiba mais <ArrowUpRight size={17} aria-hidden="true" />
+      </Link>
     </motion.article>
   );
 }

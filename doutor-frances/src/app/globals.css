@@ -110,3 +110,41 @@ main img {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* DrF — catálogo */
+.df-course-videos {
+  background: #fff;
+}
+
+.df-course-catalog {
+  background: #0b1736;
+  color: #fff;
+}
+
+.df-course-catalog #formacoes > :not(:last-child) {
+  color: #fff;
+}
+
+.df-course-catalog #formacoes > :not(:last-child) p,
+.df-course-catalog #formacoes [role="group"] button {
+  color: #dce5ff;
+}
+
+.df-course-catalog #formacoes [role="group"] {
+  border-color: #ffffff40;
+}
+
+.df-course-catalog #formacoes [role="group"] button[aria-pressed="true"] {
+  color: #fff;
+}
+
+.df-course-catalog #formacoes [role="group"] button[aria-pressed="true"] span {
+  background: #c92f46;
+}
+
+.df-course-catalog article {
+  background: #fff;
+  color: #0b1736;
+  padding: 1rem;
+}

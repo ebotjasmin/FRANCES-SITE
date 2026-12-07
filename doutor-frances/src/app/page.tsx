@@ -9,8 +9,12 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Courses />
-      <SpecialCourses />
+      <div className="df-course-videos">
+        <Courses />
+      </div>
+      <div className="df-course-catalog">
+        <SpecialCourses />
+      </div>
       <Method />
       <LevelTest />
       <Books />

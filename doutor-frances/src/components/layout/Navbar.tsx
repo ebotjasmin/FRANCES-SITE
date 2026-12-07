@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { whatsappLink, messages } from "../../lib/whatsapp";
 import { motion, AnimatePresence } from "framer-motion";
@@ -31,8 +32,17 @@ export default function Navbar() {
             href="/"
             className="font-display text-3xl lg:text-4xl font-bold tracking-tight whitespace-nowrap"
           >
-            Doutor Francês
-          </Link>
+        <span className="relative inline-block h-[60px] w-[108px] shrink-0 overflow-hidden rounded-sm bg-white align-middle">
+          <Image
+            src="/images/logo/drf.png"
+            alt="Doutor Francês — Início"
+            width={1254}
+            height={1254}
+            unoptimized
+            className="absolute left-1/2 top-1/2 h-auto w-[146px] max-w-none -translate-x-1/2 -translate-y-1/2"
+          />
+        </span>
+      </Link>
 
           <nav className="hidden min-[1150px]:flex items-center gap-4 2xl:gap-7">
             {links.map((link) => (

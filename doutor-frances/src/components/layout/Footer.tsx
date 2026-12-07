@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { whatsappLink, messages } from "../../lib/whatsapp";
 
 const links = [
@@ -19,8 +20,17 @@ export default function Footer() {
         <div className="grid gap-10 pb-10 md:grid-cols-3">
           <div>
             <Link href="/" className="font-display text-4xl font-semibold">
-              Doutor Francês
-            </Link>
+        <span className="relative inline-block h-[60px] w-[108px] shrink-0 overflow-hidden rounded-sm bg-white align-middle">
+          <Image
+            src="/images/logo/drf.png"
+            alt="Doutor Francês — Início"
+            width={1254}
+            height={1254}
+            unoptimized
+            className="absolute left-1/2 top-1/2 h-auto w-[146px] max-w-none -translate-x-1/2 -translate-y-1/2"
+          />
+        </span>
+      </Link>
             <p className="mt-3 max-w-xs text-ivory/80">
               Aulas de francês ao vivo com o professor Prince.
             </p>
