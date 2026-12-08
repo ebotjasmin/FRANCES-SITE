@@ -55,6 +55,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
+                    
                 className="relative group font-display text-lg 2xl:text-xl font-semibold whitespace-nowrap"
               >
                 {link.name}
@@ -92,7 +93,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.35 }}
-              className="overflow-hidden min-[1440px]:hidden bg-[#071b3d] text-white"
+              className="absolute top-full left-0 right-0 overflow-hidden min-[1440px]:hidden bg-[#071b3d] text-white shadow-xl"
             >
               <div className="flex flex-col px-6 py-7 max-h-[75dvh] overflow-y-auto">
       <p className="text-[#d9b874] text-xs tracking-[0.18em] mb-5">
@@ -102,6 +103,7 @@ export default function Navbar() {
                   <Link
                     key={link.name}
                     href={link.href}
+                    
                     onClick={() => setOpen(false)}
                     className="font-display text-2xl font-medium py-3 border-b border-white/10 hover:text-[#d9b874] transition-colors"
                   >

@@ -259,3 +259,22 @@ main [id] {
 }
 
 
+
+/* DRF — NAVEGACAO NATIVA */
+
+@media (max-width: 1439px) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  main [id] {
+    scroll-margin-top: 112px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  main [id] {
+    scroll-margin-top: 96px !important;
+  }
+}
+
