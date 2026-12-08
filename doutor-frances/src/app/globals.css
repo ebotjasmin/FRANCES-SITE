@@ -2092,3 +2092,103 @@ header {
   margin-top: 20px;
 }
 
+
+/* DrF - Privacidade e Analytics */
+
+.df-cookie-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: min(420px, calc(100% - 48px));
+  padding: 26px;
+  z-index: 9999;
+  background: #071B3D;
+  color: #FAF7F0;
+  border: 1px solid #B58A39;
+  border-radius: 16px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.25);
+}
+
+.df-cookie-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #D4AF65;
+  font-weight: 600;
+}
+
+.df-cookie-banner h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 15px 0;
+  color: #FAF7F0;
+}
+
+.df-cookie-banner p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #E2E8F0;
+  margin-bottom: 12px;
+}
+
+.df-cookie-banner a {
+  font-size: 12px;
+  color: #D4AF65;
+  text-decoration: underline;
+}
+
+.df-cookie-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.df-cookie-actions button {
+  padding: 12px;
+  border: 1px solid #D4AF65;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #D4AF65;
+  color: #071B3D;
+}
+
+.df-cookie-settings {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 90;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #071B3D;
+  color: #D4AF65;
+  border: 1px solid #B58A39;
+  cursor: pointer;
+}
+
+.df-cookie-banner button:focus-visible,
+.df-cookie-settings:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .df-cookie-banner {
+    bottom: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    padding: 20px;
+  }
+
+  .df-cookie-banner h2 {
+    font-size: 27px;
+  }
+}

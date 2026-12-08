@@ -113,6 +113,39 @@ export default function PrivacyPage() {
         </a>
       </section>
 
+
+      <section>
+        <h2>10. Cookies e Google Analytics</h2>
+        <p>
+          Com sua autorização, utilizamos o Google Analytics 4
+          para medir visitas, páginas acessadas e interações
+          com os canais de atendimento.
+        </p>
+        <p>
+          O serviço pode utilizar cookies, identificadores
+          técnicos e informações sobre dispositivos e navegação,
+          inclusive com tratamento internacional de dados.
+          O rastreamento é opcional e depende do consentimento.
+        </p>
+        <p>
+          Não enviamos intencionalmente ao Analytics nomes,
+          telefones, e-mails ou informações preenchidas
+          no formulário de pré-matrícula.
+        </p>
+        <p>
+          Você pode aceitar, recusar ou alterar suas preferências
+          pelo botão de cookies disponível no site.
+          A recusa não impede o acesso aos conteúdos.
+        </p>
+        <p>
+          Consulte também a{" "}
+          <a href="https://policies.google.com/privacy"
+             target="_blank" rel="noopener noreferrer">
+            Política de Privacidade do Google
+          </a>.
+        </p>
+      </section>
+
       <Link href="/" className="df-book-link">
         Voltar ao início
       </Link>

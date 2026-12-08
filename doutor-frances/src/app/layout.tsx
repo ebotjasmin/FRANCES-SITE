@@ -1,3 +1,4 @@
+import AnalyticsConsent from "../components/analytics/AnalyticsConsent";
 import Footer from "../components/layout/Footer";
 import WhatsAppButton from "../components/ui/WhatsAppButton";
 import Navbar from "../components/layout/Navbar";
@@ -69,7 +70,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body><Navbar />{children}
-        <Footer /><WhatsAppButton /></body>
+        <Footer /><WhatsAppButton /><AnalyticsConsent /></body>
     </html>
   );
 }

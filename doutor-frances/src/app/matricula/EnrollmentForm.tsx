@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "../../lib/analytics";
+
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { MessageCircle, CheckCircle } from "lucide-react";
@@ -50,6 +52,7 @@ export default function EnrollmentForm() {
     }
 
     setError("");
+    trackEvent("enrollment_request");
     window.location.href = url;
   }
 
