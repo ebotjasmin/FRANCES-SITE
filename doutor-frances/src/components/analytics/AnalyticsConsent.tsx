@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  campaignLocation,
+  safeReferrer,
+} from "../../lib/campaign";
+
+
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -57,8 +63,8 @@ export default function AnalyticsConsent() {
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
-        page_location: location.origin + location.pathname,
-        page_referrer: "",
+        page_location: campaignLocation(),
+        page_referrer: safeReferrer(),
       });
 
       const script = document.createElement("script");
@@ -72,8 +78,8 @@ export default function AnalyticsConsent() {
     }
 
     w.gtag("event", "page_view", {
-      page_location: location.origin + pathname,
-      page_referrer: "",
+      page_location: campaignLocation(),
+      page_referrer: safeReferrer(),
     });
   }, [ready, choice, pathname]);
 
@@ -89,8 +95,10 @@ export default function AnalyticsConsent() {
         const url = new URL(link.href);
 
         if (
-          url.hostname === "wa.me" ||
-          url.hostname === "api.whatsapp.com"
+          (url.hostname === "wa.me" &&
+            url.pathname.replace(/\D/g, "") === "5593999783017") ||
+          (url.hostname === "api.whatsapp.com" &&
+            url.searchParams.get("phone") === "5593999783017")
         ) {
           trackEvent("whatsapp_click");
         }

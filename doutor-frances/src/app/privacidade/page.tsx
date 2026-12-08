@@ -117,6 +117,13 @@ export default function PrivacyPage() {
       <section>
         <h2>10. Cookies e Google Analytics</h2>
         <p>
+          Mediante consentimento, também podemos identificar
+          a origem das visitas por meio de parâmetros de
+          campanhas de divulgação previamente autorizados,
+          como Instagram, TikTok e outras redes sociais.
+        </p>
+
+        <p>
           Com sua autorização, utilizamos o Google Analytics 4
           para medir visitas, páginas acessadas e interações
           com os canais de atendimento.
