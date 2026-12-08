@@ -203,3 +203,59 @@
 
 }
 
+
+/* ======================================
+   DRF — NAVEGACAO RESPONSIVA
+   ====================================== */
+
+html {
+  scroll-padding-top: 0 !important;
+}
+
+main [id] {
+  scroll-margin-top: 112px !important;
+}
+
+@media (max-width: 1439px) {
+
+  header {
+    touch-action: manipulation;
+  }
+
+  header a,
+  header button,
+  .df-landing a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  main [id] {
+    scroll-margin-top: 112px !important;
+  }
+
+}
+
+@media (max-width: 767px) {
+
+  main [id] {
+    scroll-margin-top: 96px !important;
+  }
+
+}
+
+/* VIDEOS DECORATIVOS — SAFARI */
+
+.df-landing-video,
+.df-background-video {
+  pointer-events: none !important;
+}
+
+.df-landing-video::-webkit-media-controls,
+.df-background-video::-webkit-media-controls,
+.df-landing-video::-webkit-media-controls-start-playback-button,
+.df-background-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+

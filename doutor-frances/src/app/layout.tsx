@@ -1,3 +1,4 @@
+import AnchorNavigation from "../components/navigation/AnchorNavigation";
 import JsonLd from "../components/seo/JsonLd";
 import { organization, professor, website } from "../lib/seo";
 import AnalyticsConsent from "../components/analytics/AnalyticsConsent";
@@ -79,7 +80,8 @@ export default function RootLayout({
           "@graph": [organization, professor, website],
         }} />
         <Navbar />{children}
-        <Footer /><WhatsAppButton /><AnalyticsConsent /></body>
+        <Footer /><WhatsAppButton /><AnalyticsConsent /><AnchorNavigation />
+</body>
     </html>
   );
 }
