@@ -1414,3 +1414,201 @@ button[aria-pressed="true"] {
   }
 }
 
+
+/* ======================================
+   DRF — COFONDATEUR
+   ====================================== */
+
+.df-cofounder {
+  background: radial-gradient(
+    ellipse at 20% 20%,
+    #193653 0%,
+    #071b3d 65%,
+    #06152e 100%
+  );
+  color: #faf7f0;
+  padding: clamp(65px, 8vw, 130px) 5%;
+  border-block: 1px solid #b58a39;
+}
+
+.df-cofounder-heading {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 65px;
+}
+
+.df-cofounder-heading > p,
+.df-cofounder-label {
+  color: #d9b874;
+  font-size: 12px;
+  letter-spacing: .22em;
+  font-weight: 600;
+}
+
+.df-cofounder-heading h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1.05;
+  font-weight: 500;
+  margin-top: 20px;
+}
+
+.df-cofounder-heading h2 em,
+.df-cofounder-content h3 em {
+  color: #d9b874;
+}
+
+.df-cofounder-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(35px, 7vw, 110px);
+  max-width: 1250px;
+  margin-inline: auto;
+}
+
+.df-cofounder-grid > * {
+  min-width: 0;
+}
+
+.df-cofounder-photo {
+  position: relative;
+  margin: 0;
+  padding: 9px;
+  border: 1px solid #b58a39;
+  background: #102744;
+  box-shadow: 0 25px 65px #0005;
+}
+
+.df-cofounder-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.df-cofounder-photo figcaption {
+  padding: 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.df-cofounder-photo figcaption strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.df-cofounder-photo figcaption span {
+  color: #d9b874;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.df-cofounder-content h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3.2rem, 5.5vw, 5.7rem);
+  font-weight: 500;
+  line-height: .98;
+  margin-block: 22px;
+}
+
+.df-cofounder-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: #faf7f0;
+}
+
+.df-cofounder-credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #d9b874;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.df-cofounder-line {
+  width: 75px;
+  height: 1px;
+  background: #b58a39;
+  margin-block: 28px;
+}
+
+.df-cofounder-content > p:not(
+  .df-cofounder-label,
+  .df-cofounder-name
+) {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #faf7f0dd;
+  margin-bottom: 20px;
+}
+
+.df-cofounder-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: #d9b874;
+  color: #071b3d;
+  padding: 17px 27px;
+  margin-top: 15px;
+  font-weight: 600;
+  transition: background .25s;
+}
+
+.df-cofounder-button:hover {
+  background: #faf7f0;
+}
+
+.df-cofounder-signature {
+  max-width: 1250px;
+  margin: 75px auto 0;
+  padding-top: 40px;
+  border-top: 1px solid #b58a3966;
+  text-align: center;
+}
+
+.df-cofounder-signature blockquote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-style: italic;
+  color: #d9b874;
+}
+
+.df-cofounder-signature p {
+  margin-top: 12px;
+  color: #faf7f0bb;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .df-cofounder-grid {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+  }
+
+  .df-cofounder-heading {
+    margin-bottom: 35px;
+  }
+
+  .df-cofounder-content {
+    text-align: center;
+  }
+
+  .df-cofounder-line {
+    margin-inline: auto;
+  }
+
+  .df-cofounder-button {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .df-cofounder-signature {
+    margin-top: 45px;
+  }
+}
+

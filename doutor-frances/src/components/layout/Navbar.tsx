@@ -10,6 +10,7 @@ const links = [
   { name: "Início", href: "/" },
   { name: "Cursos", href: "/#escolha-seu-curso" },
   { name: "Método DrF", href: "/#metodo" },
+  { name: "Sobre nós", href: "/professor/" },
   { name: "Materiais", href: "/materiais" },
   { name: "Loja", href: "/loja" },
   { name: "Teste de nível", href: "/#teste-de-nivel" },
@@ -50,7 +51,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="hidden min-[1440px]:flex items-center gap-4 2xl:gap-7">
+          <nav className="hidden min-[1440px]:flex items-center gap-3 2xl:gap-5">
             {links.map((link) => (
               <Link
                 key={link.name}

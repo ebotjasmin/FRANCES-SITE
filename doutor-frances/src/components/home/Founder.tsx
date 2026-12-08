@@ -71,10 +71,10 @@ export default function Founder() {
           </strong>
 
           <Link
-            href="/professor"
+            href="/professor/#equipe"
             className="df-founder-button"
           >
-            Conheça minha história
+            Conheça nossa equipe
             <ArrowUpRight size={20} />
           </Link>
 

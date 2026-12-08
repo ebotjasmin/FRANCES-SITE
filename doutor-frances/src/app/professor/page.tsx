@@ -1,3 +1,4 @@
+import CoFounder from "../../components/home/CoFounder";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -6,21 +7,22 @@ import JsonLd from "../../components/seo/JsonLd";
 import {
   SITE_URL,
   PROFESSOR_ID,
+  cofounder,
   breadcrumbs,
 } from "../../lib/seo";
 
 export const metadata = {
-  title: "Professor Prince | Professor nativo de francês",
+  title: "Sobre nós | Fundadores do Doutor Francês",
   description:
-    "Conheça o professor Prince, nativo da língua francesa e fundador do Doutor Francês.",
+    "Conheça Prince e Jasmin Dalbergia Ebot, os fundadores e professores do Doutor Francês.",
   alternates: {
     canonical: "/professor/",
   },
   openGraph: {
-    title: "Conheça o professor Prince",
+    title: "Conheça os fundadores do Doutor Francês",
     description:
-      "Professor nativo de francês e fundador do Doutor Francês.",
-    images: ["/images/professor/ceo.webp"],
+      "Dois fundadores, uma mesma paixão pelo ensino da língua francesa.",
+    images: ["/images/professor/ceo.webp", "/images/professor/jasmin-cofundador.webp"],
   },
 };
 
@@ -56,16 +58,18 @@ export default function ProfessorPage() {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "ProfilePage",
+            "@type": "AboutPage",
             url: `${SITE_URL}/professor/`,
-            mainEntity: {
-              "@id": PROFESSOR_ID,
-            },
+            mainEntity: [
+              { "@id": PROFESSOR_ID },
+              { "@id": cofounder["@id"] },
+            ],
           },
+          cofounder,
           breadcrumbs([
             { name: "Início", url: SITE_URL + "/" },
             {
-              name: "Professor Prince",
+              name: "Sobre nós",
               url: SITE_URL + "/professor/",
             },
           ]),
@@ -215,6 +219,8 @@ export default function ProfessorPage() {
         </Link>
 
       </section>
+
+      <CoFounder />
 
       <section className="df-professor-cta">
 

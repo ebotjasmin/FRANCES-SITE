@@ -10,7 +10,7 @@ const formations = [
 ];
 
 const universe = [
-  { label: "Nosso fundador", href: "/professor" },
+  { label: "Sobre nós", href: "/professor/" },
   { label: "Biblioteca digital", href: "/materiais" },
   { label: "Livraria", href: "/loja" },
   { label: "Le Journal", href: "/blog" },
@@ -66,7 +66,7 @@ export default function Footer() {
             </p>
 
             <Link href="/professor" className="df-footer-discover">
-              Conheça nossa história
+              Conheça nossa equipe
               <ArrowUpRight size={16} />
             </Link>
           </div>

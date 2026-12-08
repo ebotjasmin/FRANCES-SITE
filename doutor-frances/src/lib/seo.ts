@@ -3,6 +3,8 @@ export const SITE_URL = "https://doutor-frances.pages.dev";
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const PROFESSOR_ID = `${SITE_URL}/professor/#person`;
 
+export const COFOUNDER_ID = `${SITE_URL}/professor/#jasmin`;
+
 export const organization = {
   "@type": "EducationalOrganization",
   "@id": ORGANIZATION_ID,
@@ -12,9 +14,10 @@ export const organization = {
   logo: `${SITE_URL}/images/logo/drf.webp`,
   description:
     "Escola de francês online com professor nativo, aulas ao vivo e metodologia personalizada.",
-  founder: {
-    "@id": PROFESSOR_ID,
-  },
+  founder: [
+    { "@id": PROFESSOR_ID },
+    { "@id": COFOUNDER_ID },
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+5593999783017",
@@ -34,6 +37,19 @@ export const professor = {
     "@id": ORGANIZATION_ID,
   },
   knowsLanguage: ["French", "Portuguese"],
+};
+
+export const cofounder = {
+  "@type": "Person",
+  "@id": COFOUNDER_ID,
+  name: "Jasmin Dalbergia Ebot",
+  url: `${SITE_URL}/professor/#equipe`,
+  image: `${SITE_URL}/images/professor/jasmin-cofundador.webp`,
+  jobTitle: "Cofundador e professor de francês",
+  description: "Graduando em Engenharia da Computação e professor de francês.",
+  worksFor: {
+    "@id": ORGANIZATION_ID,
+  },
 };
 
 export const website = {
