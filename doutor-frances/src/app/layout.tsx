@@ -1,3 +1,5 @@
+import JsonLd from "../components/seo/JsonLd";
+import { organization, professor, website } from "../lib/seo";
 import AnalyticsConsent from "../components/analytics/AnalyticsConsent";
 import Footer from "../components/layout/Footer";
 import WhatsAppButton from "../components/ui/WhatsAppButton";
@@ -69,7 +71,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body><Navbar />{children}
+      <body>
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@graph": [organization, professor, website],
+        }} />
+        <Navbar />{children}
         <Footer /><WhatsAppButton /><AnalyticsConsent /></body>
     </html>
   );

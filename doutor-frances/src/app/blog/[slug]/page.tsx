@@ -1,3 +1,10 @@
+import JsonLd from "../../../components/seo/JsonLd";
+import {
+  SITE_URL,
+  PROFESSOR_ID,
+  ORGANIZATION_ID,
+  breadcrumbs,
+} from "../../../lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -54,6 +61,34 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <main className="df-article-page">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": url + "#article",
+            headline: article.title,
+            description: article.description,
+            image: `${SITE_URL}${article.image}`,
+            url: url,
+            mainEntityOfPage: url,
+            inLanguage: "pt-BR",
+            author: {
+              "@id": PROFESSOR_ID,
+            },
+            publisher: {
+              "@id": ORGANIZATION_ID,
+            },
+            articleSection: article.category,
+          },
+          breadcrumbs([
+            { name: "Início", url: SITE_URL + "/" },
+            { name: "Blog", url: SITE_URL + "/blog/" },
+            { name: article.title, url: url },
+          ]),
+        ],
+      }} />
+
 
       <article className="df-article">
 

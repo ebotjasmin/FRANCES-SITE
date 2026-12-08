@@ -1,3 +1,9 @@
+import JsonLd from "../../../components/seo/JsonLd";
+import {
+  SITE_URL,
+  ORGANIZATION_ID,
+  breadcrumbs,
+} from "../../../lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,6 +40,16 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: `${course.title} | Doutor Francês`,
     description: course.description,
+    alternates: {
+      canonical: `/cursos/${course.slug}/`,
+    },
+    openGraph: {
+      title: `${course.title} | Doutor Francês`,
+      description: course.description,
+      url: `/cursos/${course.slug}/`,
+      images: [course.image],
+      type: "website",
+    },
   };
 }
 
@@ -62,6 +78,35 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <main className="df-course-page">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Course",
+            "@id": `${SITE_URL}/cursos/${course.slug}/#course`,
+            name: course.title,
+            description: course.description,
+            url: `${SITE_URL}/cursos/${course.slug}/`,
+            image: `${SITE_URL}${course.image}`,
+            educationalLevel: course.level,
+            provider: {
+              "@id": ORGANIZATION_ID,
+            },
+            hasCourseInstance: {
+              "@type": "CourseInstance",
+              courseMode: "online",
+            },
+          },
+          breadcrumbs([
+            { name: "Início", url: SITE_URL + "/" },
+            {
+              name: course.title,
+              url: `${SITE_URL}/cursos/${course.slug}/`,
+            },
+          ]),
+        ],
+      }} />
+
 
       <section className="df-course-hero">
 
