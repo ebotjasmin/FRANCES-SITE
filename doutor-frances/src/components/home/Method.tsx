@@ -35,7 +35,7 @@ export default function Method() {
   return (
     <section
       id="metodo"
-      className="bg-navy text-ivory mt-12 lg:mt-20 overflow-hidden"
+      className="df-method bg-navy text-ivory overflow-hidden"
     >
       <div className="max-w-[1600px] mx-auto px-6 lg:px-12 py-20 lg:py-28">
 
@@ -98,7 +98,7 @@ export default function Method() {
                 duration: 0.7,
                 delay: reduced ? 0 : index * 0.12,
               }}
-              className="group relative py-10 sm:px-6 xl:px-8 first:pl-0 border-b border-ivory/20 xl:border-b-0 xl:border-r xl:last:border-r-0"
+              className="df-method-pillar group relative py-10 sm:px-6 xl:px-8 first:pl-0 border-b border-ivory/20 xl:border-b-0 xl:border-r xl:last:border-r-0"
             >
 
               <span className="absolute top-0 left-0 h-[2px] w-0 bg-gold transition-all duration-700 group-hover:w-full" />
@@ -167,7 +167,7 @@ export default function Method() {
             </p>
           </div>
 
-          <div className="bg-white p-6 text-[#0B1736] sm:p-8">
+          <div className="df-method-example bg-white p-6 text-[#0B1736] sm:p-8">
             <blockquote className="border-l-2 border-[#C92F46] pl-4">
               <p lang="fr" className="font-display text-2xl font-semibold">
                 « Bonjour, je voudrais un café, s’il vous plaît. »

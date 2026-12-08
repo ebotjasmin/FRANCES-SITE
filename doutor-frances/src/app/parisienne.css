@@ -1,0 +1,515 @@
+/* DOUTOR FRANCAIS — COLLECTION PARISIENNE */
+
+:root {
+  --drf-marine: #071b3d;
+  --drf-ivory: #faf7f0;
+  --drf-champagne: #b58a39;
+  --drf-bordeaux: #722f37;
+  --drf-beige: #e8dfd2;
+  --drf-paper: #ffffff;
+  --drf-shadow: 0 15px 45px rgba(7,27,61,.07);
+}
+
+/* TITRES EDITORIAUX */
+
+.df-books-heading h2,
+.df-books-heading h1,
+.df-blog-hero h1,
+.df-blog-featured h2,
+.df-blog-section-title,
+.df-book-detail-info h1,
+.df-article-header h1 {
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+/* LIBRAIRIE PARISIENNE */
+
+.df-books-section {
+  background: linear-gradient(
+    145deg, #faf7f0, #e8dfd2
+  );
+  padding-top: clamp(65px, 8vw, 120px);
+  padding-bottom: clamp(65px, 8vw, 120px);
+}
+
+.df-book-card {
+  border: 1px solid #b58a3935;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--drf-shadow);
+  transition: box-shadow .35s ease;
+}
+
+.df-book-visual,
+.df-book-detail-visual {
+  background: radial-gradient(
+    ellipse at 45% 35%,
+    #faf7f0,
+    #ddd0be
+  );
+}
+
+.df-book-cover {
+  box-shadow:
+    8px 8px 0 #c8bda8,
+    10px 10px 0 #8c795e,
+    18px 24px 40px #071b3d30;
+}
+
+.df-book-info {
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.df-book-info h3 {
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.df-book-category {
+  color: #722f37;
+  letter-spacing: .16em;
+}
+
+/* BIBLIOTHEQUE */
+
+.df-library-page {
+  background: #f5f0e8;
+}
+
+.df-library-card {
+  border-radius: 8px;
+  border: 1px solid #ded3c2;
+  box-shadow: 0 5px 20px #071b3d06;
+}
+
+.df-library-card-top span {
+  background: #722f37;
+  color: #fff;
+  border-radius: 3px;
+}
+
+.df-library-search {
+  border-radius: 6px;
+  border-color: #cdbda5;
+}
+
+.df-library-levels button,
+.df-library-categories button {
+  border-radius: 3px;
+}
+
+.df-library-cta {
+  background: linear-gradient(
+    135deg, #071b3d, #183457
+  );
+  border: 1px solid #b58a39;
+}
+
+/* LE JOURNAL */
+
+.df-blog-hero {
+  background: radial-gradient(
+    ellipse at top,
+    #91434c,
+    #722f37 55%,
+    #421c25
+  );
+  padding: clamp(65px, 9vw, 125px) 24px;
+}
+
+.df-blog-hero p {
+  color: #f1d49c;
+  letter-spacing: .24em;
+}
+
+.df-blog-featured,
+.df-blog-card {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #ded3c2;
+  box-shadow: var(--drf-shadow);
+}
+
+.df-blog-card h2 {
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.df-blog-card-footer {
+  color: #722f37;
+}
+
+.df-article-content {
+  line-height: 1.9;
+}
+
+/* TEST DE NIVEAU */
+
+.df-test-page form {
+  border-radius: 10px;
+  border-color: #ded3c2;
+  box-shadow: var(--drf-shadow);
+}
+
+.df-test-page form fieldset label {
+  border-radius: 6px;
+  transition:
+    background .2s ease,
+    border-color .2s ease;
+}
+
+.df-test-page form fieldset label:has(input:checked) {
+  background: #f3ece0;
+  border-color: #a47a30;
+}
+
+.df-test-report {
+  border-radius: 8px;
+}
+
+.df-test-track {
+  height: 7px;
+  background: #e8dfd2;
+}
+
+.df-test-track > div {
+  background: linear-gradient(
+    90deg, #8c6828, #b58a39
+  );
+}
+
+.df-test-recommendation {
+  border-radius: 6px;
+  background: linear-gradient(
+    135deg, #071b3d, #183457
+  );
+}
+
+/* INSCRIPTIONS */
+
+.df-matricula-form {
+  border-radius: 8px;
+  box-shadow: var(--drf-shadow);
+}
+
+.df-matricula-form button,
+.df-book-link {
+  border-radius: 3px;
+  transition:
+    background .25s ease,
+    box-shadow .25s ease;
+}
+
+.df-matricula-form button:hover,
+.df-book-link:hover {
+  background: #722f37;
+  color: white;
+  box-shadow: 0 8px 22px #722f3725;
+}
+
+/* ACCESSIBILITE */
+
+.df-books-section a:focus-visible,
+.df-library-page a:focus-visible,
+.df-library-page button:focus-visible,
+.df-blog-page a:focus-visible,
+.df-test-page button:focus-visible,
+.df-matricula-form button:focus-visible {
+  outline: 3px solid #8c6828;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .df-book-card:hover,
+  .df-blog-card:hover,
+  .df-library-card:hover {
+    box-shadow: 0 20px 50px #071b3d15;
+  }
+}
+
+@media (max-width: 600px) {
+  .df-books-section {
+    padding: 55px 20px;
+  }
+
+  .df-book-info {
+    padding: 24px;
+  }
+
+  .df-blog-hero {
+    padding: 65px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-book-card,
+  .df-blog-card,
+  .df-library-card,
+  .df-book-link,
+  .df-matricula-form button {
+    transition: none;
+  }
+}
+
+/* ======================================
+   COLLECTION PARISIENNE — HOME PREMIUM
+   ====================================== */
+
+/* MODALIDADES */
+
+.df-course-videos {
+  background: #faf7f0;
+  padding-block: clamp(45px, 6vw, 90px);
+}
+
+.df-modality-section h2 {
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+
+.df-modality-card {
+  background: #fff;
+  border: 1px solid #d9cdbb;
+  border-radius: 8px;
+  padding: 12px 12px 25px;
+  box-shadow: 0 10px 35px #071b3d08;
+  transition: box-shadow .35s ease;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.df-modality-card > button {
+  border-radius: 5px;
+}
+
+.df-modality-card h3 {
+  margin: 24px 12px 8px;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.df-modality-card > p {
+  margin: 0 12px 20px;
+  line-height: 1.75;
+}
+
+.df-modality-card > a {
+  align-self: flex-start;
+  margin: auto 12px 0;
+  color: #722f37;
+  border-color: #b58a39;
+}
+
+/* CATALOGO — VIDEO PRESERVADO */
+
+.df-formation-card {
+  background: #faf7f0;
+  color: #071b3d;
+  padding: 12px 12px 0;
+  border: 1px solid #b58a3960;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px #00000015;
+  transition: box-shadow .35s ease;
+  min-width: 0;
+}
+
+.df-formation-card > div:first-child {
+  border-radius: 5px;
+}
+
+.df-course-catalog .df-formation-card h3 {
+  color: #071b3d;
+  font-weight: 500;
+  margin-inline: 12px;
+}
+
+.df-course-catalog .df-formation-card p {
+  color: #536078;
+}
+
+.df-formation-card > p {
+  margin-inline: 12px;
+}
+
+.df-formation-card > div:nth-child(2) {
+  margin-inline: 12px;
+}
+
+.df-course-catalog .df-formation-card
+> div:nth-child(2) > p:first-child {
+  color: #722f37;
+}
+
+.df-course-catalog .df-formation-card > a {
+  color: #071b3d;
+  border-color: #b58a3950;
+  padding-inline: 12px;
+}
+
+.df-course-catalog .df-formation-card > a:hover {
+  color: #722f37;
+}
+
+.df-formation-filters {
+  gap: 12px;
+  border-bottom: none;
+}
+
+.df-course-catalog .df-formation-filters button {
+  border: 1px solid #d9b87480;
+  color: #faf7f0;
+  padding: 12px 20px;
+  border-radius: 3px;
+}
+
+.df-course-catalog .df-formation-filters
+button[aria-pressed="true"] {
+  background: #d9b874;
+  color: #071b3d;
+  border-color: #d9b874;
+}
+
+/* METHODE DRF */
+
+.df-method {
+  background: radial-gradient(
+    ellipse at top right,
+    #1b365b,
+    #071b3d 65%
+  );
+}
+
+.df-method h2 {
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.df-method-pillar {
+  background: #ffffff03;
+  transition: background .3s ease;
+}
+
+.df-method-pillar:hover {
+  background: #ffffff08;
+}
+
+.df-method-pillar h3 {
+  font-weight: 500;
+}
+
+.df-method-example {
+  background: #faf7f0;
+  border-radius: 6px;
+  border: 1px solid #b58a39;
+  box-shadow: 0 20px 45px #00000020;
+}
+
+.df-method-example blockquote {
+  border-color: #b58a39;
+}
+
+/* TEST DE NIVEAU */
+
+.df-level-environment {
+  background: linear-gradient(
+    145deg,
+    #faf7f0,
+    #e8dfd2
+  );
+}
+
+.df-level-home h2 {
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+
+.df-level-home button[aria-pressed="true"] {
+  background: #722f37;
+  border-color: #722f37;
+  color: white;
+  box-shadow: 0 8px 22px #722f3725;
+}
+
+.df-level-home button[aria-pressed="false"] {
+  background: #faf7f0;
+}
+
+.df-level-description {
+  background: #fff;
+  border: 1px solid #b58a3940;
+  border-radius: 8px;
+  padding: clamp(25px, 5vw, 50px);
+  margin-bottom: 35px;
+  box-shadow: 0 15px 40px #071b3d08;
+}
+
+.df-level-description h3 {
+  font-weight: 500;
+}
+
+.df-level-description p[lang="fr"] {
+  color: #722f37;
+}
+
+.df-level-home a[href="/teste-de-nivel"] {
+  border-radius: 3px;
+}
+
+.df-level-home a[href="/teste-de-nivel"]:hover {
+  background: #722f37;
+}
+
+/* INTERACOES */
+
+@media (hover: hover) {
+  .df-modality-card:hover,
+  .df-formation-card:hover {
+    box-shadow: 0 20px 45px #071b3d20;
+  }
+}
+
+.df-modality-card a:focus-visible,
+.df-modality-card button:focus-visible,
+.df-formation-card a:focus-visible,
+.df-formation-filters button:focus-visible,
+.df-level-home button:focus-visible,
+.df-level-home a:focus-visible {
+  outline: 3px solid #b58a39;
+  outline-offset: 4px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 767px) {
+  .df-course-videos {
+    padding-block: 35px;
+  }
+
+  .df-modality-card,
+  .df-formation-card {
+    padding: 10px 10px 20px;
+  }
+
+  .df-formation-filters {
+    gap: 8px;
+  }
+
+  .df-course-catalog .df-formation-filters button {
+    padding: 10px 13px;
+  }
+
+  .df-level-description {
+    padding: 28px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-modality-card,
+  .df-formation-card,
+  .df-method-pillar {
+    transition: none;
+  }
+}
+

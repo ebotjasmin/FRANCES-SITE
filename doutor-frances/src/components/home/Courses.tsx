@@ -50,7 +50,7 @@ function CourseCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, delay: index * 0.15 }}
-      className="group"
+      className="group df-modality-card"
     >
       <button
         type="button"
@@ -136,7 +136,7 @@ export default function Courses() {
       id="cursos"
       className="max-w-[1600px] mx-auto px-5 lg:px-10"
     >
-      <div className="py-7 lg:py-9 border-b border-navy">
+      <div className="df-modality-section py-7 lg:py-9">
 
         <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
 

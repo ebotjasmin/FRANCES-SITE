@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 import { motion, AnimatePresence } from "framer-motion";
@@ -26,39 +25,32 @@ export default function Navbar() {
 
       <div className="max-w-[1600px] mx-auto px-5 lg:px-10">
 
-        <div className="flex items-center justify-between h-18 lg:h-20 border-b border-navy">
+        <div className="flex items-center justify-between gap-4 h-20 lg:h-24 border-b border-navy">
+
 
           <Link
             href="/"
-            className="font-display text-3xl lg:text-4xl font-bold tracking-tight whitespace-nowrap"
+            aria-label="Doutor Francês — Início"
+            className="flex min-w-0 flex-1 flex-col items-center justify-center min-[1440px]:flex-none min-[1440px]:items-start"
           >
-        <span className="relative inline-block h-[60px] w-[108px] shrink-0 overflow-hidden rounded-sm bg-white align-middle">
-          <Image
-            src="/images/logo/drf.webp"
-            alt="Doutor Francês — Início"
-            width={1254}
-            height={1254}
-            unoptimized
-            className="absolute left-1/2 top-1/2 h-auto w-[146px] max-w-none -translate-x-1/2 -translate-y-1/2"
-          />
-        </span>
             <span
               data-drf-wordmark
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 whitespace-nowrap min-[1150px]:static min-[1150px]:ml-2 min-[1150px]:inline-flex min-[1150px]:translate-x-0 min-[1150px]:translate-y-0"
+              className="font-display text-[clamp(1.8rem,6.5vw,3.8rem)] min-[1440px]:text-[2.3rem] 2xl:text-[3rem] font-semibold leading-none tracking-tight text-[#071B3D] whitespace-nowrap"
             >
-              <span className="font-display text-[clamp(1rem,4.6vw,2.65rem)] font-bold leading-none tracking-[0.045em] text-[#0B1736] max-[420px]:text-[clamp(0.9rem,4.1vw,1.1rem)] min-[1150px]:text-xl 2xl:text-2xl">
-                DOUTOR FRANCÊS
-              </span>
-              <span className="flex h-px w-9" aria-hidden="true">
-                <span className="w-1/2 bg-[#315BE8]" />
-                <span className="w-1/2 bg-[#C92F46]" />
-              </span>
+              Doutor Francês
             </span>
 
-      </Link>
+            <span
+              className="flex h-[2px] w-16 mt-2"
+              aria-hidden="true"
+            >
+              <span className="w-1/3 bg-[#315BE8]" />
+              <span className="w-1/3 bg-white" />
+              <span className="w-1/3 bg-[#C92F46]" />
+            </span>
+          </Link>
 
-          <nav className="hidden min-[1150px]:flex items-center gap-4 2xl:gap-7">
+          <nav className="hidden min-[1440px]:flex items-center gap-4 2xl:gap-7">
             {links.map((link) => (
               <Link
                 key={link.name}
@@ -72,7 +64,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-4">
 
             <Link
               href="/matricula"
@@ -83,7 +75,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setOpen(!open)}
-              className="min-[1150px]:hidden"
+              className="min-[1440px]:hidden"
               aria-label="Abrir ou fechar menu"
               aria-expanded={open}
             >
@@ -100,7 +92,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.35 }}
-              className="overflow-hidden min-[1150px]:hidden bg-[#071b3d] text-white"
+              className="overflow-hidden min-[1440px]:hidden bg-[#071b3d] text-white"
             >
               <div className="flex flex-col px-6 py-7 max-h-[75dvh] overflow-y-auto">
       <p className="text-[#d9b874] text-xs tracking-[0.18em] mb-5">

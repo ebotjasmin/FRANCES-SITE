@@ -129,7 +129,7 @@ export default function SpecialCourses() {
       <div
         role="group"
         aria-label="Filtrar cursos"
-        className="flex flex-wrap gap-x-7 gap-y-4 mt-12 mb-10 border-b border-navy/20"
+        className="df-formation-filters flex flex-wrap gap-x-7 gap-y-4 mt-12 mb-10 border-b border-navy/20"
       >
 
         {categories.map((category) => (
@@ -195,7 +195,7 @@ export default function SpecialCourses() {
               transition={{
                 duration: reduced ? 0 : 0.4,
               }}
-              className="group flex flex-col"
+              className="group flex flex-col df-formation-card"
             >
 
               <CourseImage

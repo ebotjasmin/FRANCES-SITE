@@ -57,7 +57,7 @@ export default function LevelTest() {
   return (
     <section
       id="teste-de-nivel"
-      className="max-w-[1500px] mx-auto px-6 lg:px-16 py-20 lg:py-32"
+      className="df-level-home max-w-[1500px] mx-auto px-6 lg:px-16 py-20 lg:py-32"
     >
 
       <motion.div
@@ -146,7 +146,7 @@ export default function LevelTest() {
           </div>
         </div>
 
-        <div className="min-h-[290px] mt-12 text-center">
+        <div className="df-level-description min-h-[290px] mt-12 text-center">
 
           <AnimatePresence mode="wait">
 

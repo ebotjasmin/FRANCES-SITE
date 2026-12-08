@@ -26,7 +26,9 @@ export default function Home() {
       </div>
 
       <Method />
-      <LevelTest />
+      <div className="df-level-environment">
+        <LevelTest />
+      </div>
       <Books />
 
     </main>

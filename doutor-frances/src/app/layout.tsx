@@ -18,6 +18,7 @@ import "@fontsource/dm-sans/latin-600.css";
 import "@fontsource/dm-sans/latin-700.css";
 
 import "./globals.css";
+import "./parisienne.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
