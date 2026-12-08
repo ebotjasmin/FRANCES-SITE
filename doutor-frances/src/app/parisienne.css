@@ -513,3 +513,904 @@ button[aria-pressed="true"] {
   }
 }
 
+
+/* ======================================
+   COLLECTION PARISIENNE — FOOTER
+   ====================================== */
+
+.df-footer {
+  background: radial-gradient(
+    ellipse at top center,
+    #183457,
+    #071b3d 60%,
+    #041126
+  );
+  color: #faf7f0;
+  border-top: 2px solid #b58a39;
+}
+
+.df-footer-container {
+  max-width: 1500px;
+  margin: auto;
+  padding: 75px clamp(22px, 6vw, 90px) 30px;
+}
+
+.df-footer-heading {
+  text-align: center;
+  padding-bottom: 55px;
+}
+
+.df-footer-brand {
+  display: inline-block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+
+.df-footer-brand em {
+  font-weight: 500;
+}
+
+.df-footer-tricolor {
+  display: flex;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+.df-footer-tricolor span {
+  width: 28px;
+  height: 3px;
+}
+
+.df-footer-tricolor span:nth-child(1) {
+  background: #315ca8;
+}
+
+.df-footer-tricolor span:nth-child(2) {
+  background: #fff;
+}
+
+.df-footer-tricolor span:nth-child(3) {
+  background: #c92f46;
+}
+
+.df-footer-label {
+  color: #d9b874;
+  font-size: 11px;
+  letter-spacing: .23em;
+}
+
+.df-footer-heading h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-style: italic;
+  margin: 25px 0 10px;
+}
+
+.df-footer-heading > p:last-child {
+  color: #d5dde8;
+  line-height: 1.7;
+}
+
+.df-footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  border-top: 1px solid #b58a3950;
+  padding: 45px 0;
+}
+
+.df-footer-grid > * {
+  min-width: 0;
+}
+
+.df-footer-grid h3 {
+  color: #d9b874;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.df-footer-grid ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.df-footer-grid li a {
+  color: #e2e8f0;
+  font-size: 14px;
+  transition: color .25s ease;
+}
+
+.df-footer-grid li a:hover {
+  color: #d9b874;
+}
+
+.df-footer-description {
+  color: #d5dde8;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.df-footer-discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  color: #d9b874;
+  font-size: 14px;
+}
+
+.df-footer-phone {
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.df-footer-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  border: 1px solid #d9b874;
+  border-radius: 3px;
+  padding: 14px 22px;
+  color: #d9b874;
+  transition: background .3s, color .3s;
+}
+
+.df-footer-contact:hover {
+  background: #d9b874;
+  color: #071b3d;
+}
+
+.df-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 25px;
+  border-top: 1px solid #b58a3950;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.df-footer-bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.df-footer-bottom a:hover {
+  color: #d9b874;
+}
+
+.df-footer a:focus-visible {
+  outline: 3px solid #d9b874;
+  outline-offset: 5px;
+}
+
+@media (max-width: 1000px) {
+  .df-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .df-footer-container {
+    padding: 50px 24px 25px;
+  }
+
+  .df-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 20px;
+  }
+
+  .df-footer-grid > div:first-child,
+  .df-footer-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .df-footer-heading {
+    padding-bottom: 35px;
+  }
+
+  .df-footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .df-footer-contact {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-footer a {
+    transition: none;
+  }
+}
+
+
+/* ======================================
+   SIGNATURE PREMIUM — PROFESSOR PRINCE
+   ====================================== */
+
+.df-professor-page {
+  background: #faf7f0;
+  color: #071b3d;
+}
+
+.df-professor-hero {
+  background: radial-gradient(
+    ellipse at top right,
+    #203c60,
+    #071b3d 60%,
+    #041126
+  );
+  color: #faf7f0;
+  padding: clamp(45px, 7vw, 100px)
+           clamp(22px, 6vw, 100px);
+}
+
+.df-professor-hero-grid {
+  max-width: 1400px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(30px, 6vw, 90px);
+  align-items: center;
+}
+
+.df-professor-label {
+  color: #8c6828;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .22em;
+}
+
+.df-professor-hero .df-professor-label,
+.df-professor-cta .df-professor-label {
+  color: #d9b874;
+}
+
+.df-professor-intro h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: .98;
+  margin: 30px 0;
+}
+
+.df-professor-intro h1 em {
+  color: #d9b874;
+}
+
+.df-professor-subtitle {
+  max-width: 530px;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.8;
+  color: #dce4ef;
+}
+
+.df-professor-line {
+  width: 65px;
+  height: 2px;
+  background: #b58a39;
+  margin: 30px 0;
+}
+
+.df-professor-mission {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.df-professor-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px 26px;
+  margin-top: 35px;
+  background: #d9b874;
+  color: #071b3d;
+  font-weight: 600;
+  border-radius: 3px;
+  transition: background .3s ease;
+}
+
+.df-professor-button:hover {
+  background: #faf7f0;
+}
+
+.df-professor-portrait {
+  position: relative;
+  aspect-ratio: 4/5;
+  border: 1px solid #b58a39;
+  overflow: hidden;
+  box-shadow: 0 25px 70px #00000030;
+}
+
+.df-professor-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(
+    transparent,
+    #041126ed
+  );
+  color: white;
+  padding: 65px 25px 25px;
+}
+
+.df-professor-caption strong {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 36px;
+}
+
+.df-professor-caption span {
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: #e2e8f0;
+}
+
+/* HISTORIA */
+
+.df-professor-story {
+  max-width: 1450px;
+  margin: auto;
+  padding: clamp(60px, 8vw, 120px)
+           clamp(22px, 6vw, 90px);
+}
+
+.df-professor-story header {
+  margin-bottom: 55px;
+}
+
+.df-professor-story h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.04em;
+  margin-top: 20px;
+}
+
+.df-professor-story h2 em {
+  color: #722f37;
+}
+
+.df-professor-story-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: clamp(35px, 6vw, 85px);
+  align-items: center;
+}
+
+.df-professor-second-photo {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border: 1px solid #b58a3960;
+  box-shadow: 12px 12px 0 #e8dfd2;
+}
+
+.df-professor-timeline article {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 22px;
+  padding: 28px 0;
+  border-bottom: 1px solid #b58a3940;
+}
+
+.df-professor-number {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 48px;
+  color: #8c6828;
+  line-height: 1;
+}
+
+.df-professor-period {
+  color: #722f37;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.df-professor-timeline h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  line-height: 1.1;
+  margin: 10px 0;
+}
+
+.df-professor-timeline article p:last-child {
+  color: #536078;
+  line-height: 1.8;
+}
+
+/* FILOSOFIA */
+
+.df-professor-philosophy {
+  background: #e8dfd2;
+  text-align: center;
+  padding: clamp(60px, 8vw, 110px) 25px;
+}
+
+.df-professor-philosophy blockquote {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-style: italic;
+  line-height: 1.1;
+  max-width: 1000px;
+  margin: 30px auto 15px;
+}
+
+.df-professor-philosophy-text {
+  max-width: 700px;
+  margin: 35px auto;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.df-professor-philosophy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #722f37;
+  border-bottom: 1px solid #722f37;
+  padding-bottom: 8px;
+}
+
+/* CONVITE FINAL */
+
+.df-professor-cta {
+  background: radial-gradient(
+    ellipse at top,
+    #91434c,
+    #722f37 65%,
+    #421c25
+  );
+  color: #faf7f0;
+  text-align: center;
+  padding: clamp(60px, 8vw, 110px) 24px;
+}
+
+.df-professor-cta h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 25px auto;
+}
+
+.df-professor-cta > p:not(.df-professor-label) {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.df-professor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.df-professor-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 17px 25px;
+  border: 1px solid #faf7f0;
+  border-radius: 3px;
+  transition: background .3s, color .3s;
+}
+
+.df-professor-actions a:first-child {
+  background: #faf7f0;
+  color: #722f37;
+}
+
+.df-professor-actions a:hover {
+  background: #d9b874;
+  border-color: #d9b874;
+  color: #071b3d;
+}
+
+.df-professor-page a:focus-visible {
+  outline: 3px solid #b58a39;
+  outline-offset: 5px;
+}
+
+@media (max-width: 850px) {
+  .df-professor-hero-grid,
+  .df-professor-story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-professor-portrait,
+  .df-professor-second-photo {
+    width: 100%;
+    max-width: 550px;
+    margin: auto;
+  }
+
+  .df-professor-intro h1 {
+    font-size: clamp(3.5rem, 10vw, 5rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .df-professor-button,
+  .df-professor-actions a {
+    width: 100%;
+  }
+
+  .df-professor-timeline article {
+    grid-template-columns: 45px 1fr;
+    gap: 15px;
+  }
+
+  .df-professor-number {
+    font-size: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-professor-page a {
+    transition: none;
+  }
+}
+
+
+/* ======================================
+   CONCIERGERIE PREMIUM — CONTACT
+   ====================================== */
+
+.df-contact-page {
+  background: #faf7f0;
+  color: #071b3d;
+}
+
+.df-contact-hero {
+  background: radial-gradient(
+    ellipse at top center,
+    #203c60,
+    #071b3d 65%,
+    #041126
+  );
+  color: #faf7f0;
+  text-align: center;
+  padding: clamp(65px, 9vw, 140px) 24px;
+}
+
+.df-contact-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .23em;
+  color: #8c6828;
+}
+
+.df-contact-hero .df-contact-label,
+.df-contact-final .df-contact-label {
+  color: #d9b874;
+}
+
+.df-contact-hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3.8rem, 9vw, 8rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1;
+  margin: 30px 0;
+}
+
+.df-contact-hero h1 em {
+  color: #d9b874;
+}
+
+.df-contact-intro {
+  max-width: 650px;
+  margin: auto;
+  color: #d5dde8;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.8;
+}
+
+.df-contact-tricolor {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.df-contact-tricolor span {
+  width: 28px;
+  height: 3px;
+}
+
+.df-contact-tricolor span:nth-child(1) {
+  background: #315ca8;
+}
+
+.df-contact-tricolor span:nth-child(2) {
+  background: #fff;
+}
+
+.df-contact-tricolor span:nth-child(3) {
+  background: #c92f46;
+}
+
+/* CARTOES DE ATENDIMENTO */
+
+.df-contact-options {
+  max-width: 1450px;
+  margin: auto;
+  padding: clamp(50px, 7vw, 100px)
+           clamp(22px, 5vw, 75px);
+}
+
+.df-contact-options header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.df-contact-options h2,
+.df-contact-faq h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  margin-top: 20px;
+}
+
+.df-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.df-contact-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  padding: clamp(25px, 3vw, 40px);
+  border: 1px solid #d9cdbb;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px #071b3d08;
+  transition: box-shadow .3s ease;
+}
+
+.df-contact-card > svg {
+  color: #8c6828;
+}
+
+.df-contact-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 25px 0 15px;
+}
+
+.df-contact-card p {
+  color: #536078;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.df-contact-phone {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.df-contact-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: #071b3d;
+  color: #faf7f0;
+  border-radius: 3px;
+  padding: 16px 18px;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .3s ease;
+}
+
+.df-contact-card:nth-child(2)
+.df-contact-button {
+  background: #722f37;
+}
+
+.df-contact-button:hover {
+  background: #722f37;
+}
+
+.df-contact-card:nth-child(2)
+.df-contact-button:hover {
+  background: #071b3d;
+}
+
+@media (hover: hover) {
+  .df-contact-card:hover {
+    box-shadow: 0 20px 50px #071b3d18;
+  }
+}
+
+/* PERGUNTAS FREQUENTES */
+
+.df-contact-faq {
+  background: #e8dfd2;
+  padding: clamp(55px, 8vw, 110px)
+           clamp(22px, 6vw, 90px);
+}
+
+.df-contact-faq-grid {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: clamp(35px, 6vw, 90px);
+}
+
+.df-contact-faq h2 em {
+  color: #722f37;
+}
+
+.df-contact-faq-description {
+  max-width: 450px;
+  margin-top: 25px;
+  color: #536078;
+  line-height: 1.8;
+}
+
+.df-contact-questions {
+  border-top: 1px solid #b58a3970;
+}
+
+.df-contact-questions details {
+  border-bottom: 1px solid #b58a3970;
+}
+
+.df-contact-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 0;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.df-contact-questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.df-contact-questions summary svg {
+  flex-shrink: 0;
+  color: #722f37;
+  transition: transform .25s ease;
+}
+
+.df-contact-questions details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.df-contact-questions details p {
+  padding: 0 25px 24px 0;
+  line-height: 1.8;
+  color: #536078;
+}
+
+/* CONVITE FINAL */
+
+.df-contact-final {
+  background: radial-gradient(
+    ellipse at top,
+    #91434c,
+    #722f37 65%,
+    #421c25
+  );
+  color: #faf7f0;
+  text-align: center;
+  padding: clamp(55px, 8vw, 100px) 24px;
+}
+
+.df-contact-final h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.1;
+  margin: 25px 0;
+}
+
+.df-contact-final > p:not(.df-contact-label) {
+  max-width: 550px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.df-contact-final a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 17px 25px;
+  border: 1px solid #faf7f0;
+  border-radius: 3px;
+  transition: background .3s, color .3s;
+}
+
+.df-contact-final a:hover {
+  background: #faf7f0;
+  color: #722f37;
+}
+
+.df-contact-page a:focus-visible,
+.df-contact-page summary:focus-visible {
+  outline: 3px solid #b58a39;
+  outline-offset: 5px;
+}
+
+#faq {
+  scroll-margin-top: 120px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+  .df-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-contact-faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-contact-card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .df-contact-hero h1 {
+    font-size: clamp(3rem, 12vw, 4.5rem);
+  }
+
+  .df-contact-card {
+    padding: 25px;
+  }
+
+  .df-contact-final a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-contact-page *,
+  .df-contact-page *::before,
+  .df-contact-page *::after {
+    transition: none !important;
+  }
+}
+

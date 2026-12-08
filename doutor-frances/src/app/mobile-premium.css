@@ -1,0 +1,205 @@
+
+/* ======================================
+   DOUTOR FRANCES — MOBILE PREMIUM
+   ====================================== */
+
+@media (max-width: 767px) {
+
+  /* NAVEGACAO */
+
+  html {
+    scroll-padding-top: 100px;
+  }
+
+  [data-drf-wordmark] {
+    font-size: clamp(1.65rem, 6.5vw, 2.8rem);
+  }
+
+  /* MODALIDADES */
+
+  .df-course-videos {
+    padding-block: 30px;
+  }
+
+  .df-modality-card {
+    border-radius: 7px;
+    margin-bottom: 8px;
+  }
+
+  .df-modality-card h3 {
+    font-size: 32px;
+  }
+
+  .df-modality-card > a {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  /* FORMACOES */
+
+  .df-course-catalog h2 {
+    font-size: clamp(2.8rem, 10vw, 4rem);
+    line-height: 1.05;
+  }
+
+  .df-formation-card h3 {
+    font-size: 32px;
+  }
+
+  .df-formation-card > a {
+    min-height: 48px;
+  }
+
+  .df-formation-filters button {
+    min-height: 44px;
+  }
+
+  /* METODOLOGIA */
+
+  .df-method h2 {
+    font-size: clamp(2.8rem, 10vw, 4rem);
+  }
+
+  .df-method-pillar {
+    padding: 25px 10px;
+  }
+
+  .df-method-pillar h3 {
+    font-size: 32px;
+  }
+
+  .df-method-example {
+    padding: 22px;
+  }
+
+  /* TESTE DE NIVEL */
+
+  .df-level-home {
+    padding-block: 55px;
+  }
+
+  .df-level-home h2 {
+    font-size: clamp(2.8rem, 10vw, 4rem);
+  }
+
+  .df-level-home button[aria-pressed] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .df-level-description {
+    min-height: 260px;
+  }
+
+  .df-level-home a[href="/teste-de-nivel"] {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* LIVRARIA */
+
+  .df-books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-book-info {
+    padding: 25px;
+  }
+
+  /* FORMULARIOS */
+
+  .df-matricula-form input,
+  .df-matricula-form select,
+  .df-matricula-form textarea,
+  .df-library-search input {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .df-matricula-form button {
+    min-height: 52px;
+  }
+
+  /* PAGINA DO PROFESSOR */
+
+  .df-professor-intro {
+    text-align: center;
+  }
+
+  .df-professor-line {
+    margin-inline: auto;
+  }
+
+  .df-professor-button {
+    min-height: 52px;
+  }
+
+  /* CONTATO */
+
+  .df-contact-button {
+    min-height: 52px;
+  }
+
+  .df-contact-questions summary {
+    min-height: 55px;
+  }
+
+  /* RODAPE */
+
+  .df-footer-brand {
+    font-size: clamp(2.8rem, 11vw, 4rem);
+  }
+
+  .df-footer-grid h3 {
+    font-size: 24px;
+  }
+
+  .df-footer-grid li a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+
+  .df-footer-bottom {
+    padding-bottom: 45px;
+  }
+
+}
+
+/* CELULARES COM TELAS MENORES */
+
+@media (max-width: 380px) {
+
+  [data-drf-wordmark] {
+    font-size: 1.65rem;
+  }
+
+  .df-level-home button[aria-pressed] {
+    font-size: 16px;
+  }
+
+  .df-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-contact-card {
+    padding: 20px;
+  }
+
+  .df-professor-timeline article {
+    grid-template-columns: 35px 1fr;
+    gap: 12px;
+  }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+}
+

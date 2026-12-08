@@ -1,28 +1,53 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { whatsappLink, messages } from "../../lib/whatsapp";
+
+import {
+  ArrowUpRight,
+  MessageCircle,
+  GraduationCap,
+  BookOpen,
+  Plus,
+} from "lucide-react";
+
+import {
+  whatsappLink,
+  messages,
+} from "../../lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contato | Doutor Francês",
-  description: "Fale com o professor Prince sobre cursos, horários e matrícula.",
+  description:
+    "Fale com o professor Prince sobre cursos, horários e matrícula.",
+  alternates: {
+    canonical: "/contato/",
+  },
 };
 
 const perguntas = [
   {
     pergunta: "Posso começar do zero?",
-    resposta: "Sim. O Minicurso Acelerado apresenta os fundamentos do francês para quem está começando.",
+    resposta:
+      "Sim. O Minicurso Acelerado apresenta os fundamentos do francês para quem está começando.",
   },
   {
     pergunta: "Como são as aulas?",
-    resposta: "As aulas são online e ao vivo. Temos opções individuais, em grupo e formações para objetivos específicos.",
+    resposta:
+      "As aulas são online e ao vivo. Temos opções individuais, em grupo e formações para objetivos específicos.",
   },
   {
     pergunta: "Como escolher o curso certo?",
-    resposta: "Faça o teste gratuito para ter uma estimativa inicial do seu nível. Você também pode contar seu objetivo ao professor para receber orientação.",
+    resposta:
+      "Faça o teste gratuito para ter uma estimativa inicial do seu nível. Você também pode contar seu objetivo ao professor para receber orientação.",
   },
   {
     pergunta: "Como faço minha matrícula?",
-    resposta: "Entre em contato pelo WhatsApp para consultar os horários, os valores e a disponibilidade do curso.",
+    resposta:
+      "Preencha o formulário de pré-matrícula ou entre em contato pelo WhatsApp para consultar horários, valores e disponibilidade.",
+  },
+  {
+    pergunta: "O teste de nível é gratuito?",
+    resposta:
+      "Sim. O teste é gratuito, não exige cadastro e apresenta uma estimativa inicial do seu nível de francês.",
   },
 ];
 
@@ -30,45 +55,209 @@ export default function ContatoPage() {
   const whatsapp = whatsappLink(messages.contact);
 
   return (
-    <main className="mx-auto max-w-[1200px] px-6 py-16 lg:px-12 lg:py-24">
-      <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <section>
-          <h1 className="font-display text-5xl leading-none tracking-tight md:text-7xl">
-            Fale com o professor Prince
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-navy/80">
-            Conte por que você quer aprender francês. Podemos conversar sobre
-            o curso mais adequado, horários e matrícula.
-          </p>
-          {whatsapp && (
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex bg-navy px-6 py-4 font-medium text-white transition-colors hover:bg-gold-dark"
-            >
-              Conversar pelo WhatsApp
-            </a>
-          )}
-          <Link href="/teste-de-nivel" className="mt-5 block w-fit underline underline-offset-4">
-            Fazer o teste de nível gratuito
-          </Link>
-        </section>
+    <main className="df-contact-page">
 
-        <section aria-labelledby="faq">
-          <h2 id="faq" className="mb-5 font-display text-4xl">Perguntas frequentes</h2>
-          <div className="border-t border-navy/25">
+      <section className="df-contact-hero">
+
+        <p className="df-contact-label" lang="fr">
+          CONTACT · DOUTOR FRANÇAIS
+        </p>
+
+        <h1 lang="fr">
+          Parlons <em>ensemble.</em>
+        </h1>
+
+        <p className="df-contact-intro">
+          Toda grande jornada começa com uma conversa.
+          Estamos aqui para orientar você em cada etapa
+          da sua aprendizagem.
+        </p>
+
+        <div
+          className="df-contact-tricolor"
+          aria-hidden="true"
+        >
+          <span />
+          <span />
+          <span />
+        </div>
+
+      </section>
+
+      <section className="df-contact-options">
+
+        <header>
+          <p className="df-contact-label" lang="fr">
+            À VOTRE ÉCOUTE
+          </p>
+
+          <h2>Como podemos ajudar?</h2>
+        </header>
+
+        <div className="df-contact-grid">
+
+          <article className="df-contact-card">
+
+            <MessageCircle
+              size={34}
+              aria-hidden="true"
+            />
+
+            <h3>Fale conosco</h3>
+
+            <p>
+              Converse com o professor sobre seus
+              objetivos, horários e condições das aulas.
+            </p>
+
+            <strong className="df-contact-phone">
+              +55 (93) 99978-3017
+            </strong>
+
+            {whatsapp ? (
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="df-contact-button"
+              >
+                Iniciar conversa
+                <ArrowUpRight size={18} />
+              </a>
+            ) : (
+              <p>
+                Atendimento pelo WhatsApp
+                temporariamente indisponível.
+              </p>
+            )}
+
+          </article>
+
+          <article className="df-contact-card">
+
+            <GraduationCap
+              size={34}
+              aria-hidden="true"
+            />
+
+            <h3>Seja nosso aluno</h3>
+
+            <p>
+              Encontre a formação mais adequada
+              ao seu perfil e dê o primeiro passo
+              para aprender francês.
+            </p>
+
+            <Link
+              href="/matricula"
+              className="df-contact-button"
+            >
+              Fazer pré-matrícula
+              <ArrowUpRight size={18} />
+            </Link>
+
+          </article>
+
+          <article className="df-contact-card">
+
+            <BookOpen
+              size={34}
+              aria-hidden="true"
+            />
+
+            <h3>Descubra seu nível</h3>
+
+            <p>
+              Avalie seus conhecimentos de francês
+              e descubra por onde começar.
+            </p>
+
+            <Link
+              href="/teste-de-nivel"
+              className="df-contact-button"
+            >
+              Fazer teste gratuito
+              <ArrowUpRight size={18} />
+            </Link>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <section
+        className="df-contact-faq"
+        aria-labelledby="faq"
+      >
+
+        <div className="df-contact-faq-grid">
+
+          <div>
+
+            <p className="df-contact-label" lang="fr">
+              QUESTIONS FRÉQUENTES
+            </p>
+
+            <h2 id="faq">
+              Podemos esclarecer
+              <br />
+              <em>suas dúvidas.</em>
+            </h2>
+
+            <p className="df-contact-faq-description">
+              Encontre respostas para as principais
+              perguntas sobre nossas aulas,
+              metodologia e matrículas.
+            </p>
+
+          </div>
+
+          <div className="df-contact-questions">
+
             {perguntas.map(({ pergunta, resposta }) => (
-              <details key={pergunta} className="border-b border-navy/25 py-4">
-                <summary className="cursor-pointer font-medium hover:text-gold-dark">
-                  {pergunta}
+              <details key={pergunta}>
+
+                <summary>
+                  <span>{pergunta}</span>
+
+                  <Plus
+                    size={20}
+                    aria-hidden="true"
+                  />
                 </summary>
-                <p className="mt-3 leading-relaxed text-navy/75">{resposta}</p>
+
+                <p>{resposta}</p>
+
               </details>
             ))}
+
           </div>
-        </section>
-      </div>
+
+        </div>
+
+      </section>
+
+      <section className="df-contact-final">
+
+        <p className="df-contact-label" lang="fr">
+          DOUTOR FRANÇAIS
+        </p>
+
+        <h2 lang="fr">À très bientôt !</h2>
+
+        <p>
+          O francês pode abrir novas portas.
+          Estamos prontos para acompanhar você.
+        </p>
+
+        <Link href="/#formacoes">
+          Conheça nossas formações
+          <ArrowUpRight size={18} />
+        </Link>
+
+      </section>
+
     </main>
   );
 }

@@ -1,16 +1,19 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { whatsappLink, messages } from "../../lib/whatsapp";
 
-const links = [
-  { label: "Blog", href: "/blog" },
-  { label: "Política de privacidade", href: "/privacidade" },
-  { label: "Termos de uso", href: "/termos" },
-  { label: "Cursos", href: "/#formacoes" },
-  { label: "Conheça o professor", href: "/professor" },
-  { label: "Materiais gratuitos", href: "/materiais" },
-  { label: "Loja", href: "/loja" },
+const formations = [
+  { label: "Nossos cursos", href: "/#formacoes" },
   { label: "Teste de nível", href: "/teste-de-nivel" },
+  { label: "Método DrF", href: "/#metodo" },
+  { label: "Matrículas", href: "/matricula" },
+];
+
+const universe = [
+  { label: "Nosso fundador", href: "/professor" },
+  { label: "Biblioteca digital", href: "/materiais" },
+  { label: "Livraria", href: "/loja" },
+  { label: "Le Journal", href: "/blog" },
   { label: "Perguntas frequentes", href: "/contato#faq" },
 ];
 
@@ -18,62 +21,134 @@ export default function Footer() {
   const whatsapp = whatsappLink(messages.contact);
 
   return (
-    <footer className="bg-navy text-ivory">
-      <div className="mx-auto max-w-[1500px] px-6 pt-12 pb-6 lg:px-12">
-        <div className="grid gap-10 pb-10 md:grid-cols-3">
-          <div>
-            <Link href="/" className="font-display text-4xl font-semibold">
-        <span className="relative inline-block h-[60px] w-[108px] shrink-0 overflow-hidden rounded-sm bg-white align-middle">
-          <Image
-            src="/images/logo/drf.webp"
-            alt="Doutor Francês — Início"
-            width={1254}
-            height={1254}
-            unoptimized
-            className="absolute left-1/2 top-1/2 h-auto w-[146px] max-w-none -translate-x-1/2 -translate-y-1/2"
-          />
-        </span>
-      </Link>
-            <p className="mt-3 max-w-xs text-ivory/80">
-              Aulas de francês ao vivo com o professor Prince.
-            </p>
+    <footer className="df-footer">
+      <div className="df-footer-container">
+
+        <div className="df-footer-heading">
+
+          <Link
+            href="/"
+            className="df-footer-brand"
+            aria-label="Doutor Francês — Início"
+          >
+            Doutor <em>Francês</em>
+          </Link>
+
+          <div className="df-footer-tricolor" aria-hidden="true">
+            <span />
+            <span />
+            <span />
           </div>
 
-          <nav aria-label="Links do rodapé">
-            <p className="mb-4 font-semibold text-[#D9B874]">Explore o site</p>
-            <ul className="space-y-3">
-              {links.map(({ label, href }) => (
+          <p className="df-footer-label">
+            ÉCOLE DE LANGUE FRANÇAISE
+          </p>
+
+          <h2 lang="fr">
+            Le français ouvre des portes.
+          </h2>
+
+          <p>
+            Uma nova língua. Novas oportunidades.
+          </p>
+
+        </div>
+
+        <div className="df-footer-grid">
+
+          <div>
+            <h3>Notre école</h3>
+
+            <p className="df-footer-description">
+              Aulas de francês ao vivo com professor nativo.
+              Uma aprendizagem personalizada, prática e
+              conectada aos seus objetivos.
+            </p>
+
+            <Link href="/professor" className="df-footer-discover">
+              Conheça nossa história
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+
+          <nav aria-label="Formações">
+            <h3>Formações</h3>
+
+            <ul>
+              {formations.map(({ label, href }) => (
                 <li key={href}>
-                  <Link href={href} className="hover:text-[#D9B874]">
-                    {label}
-                  </Link>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Universo Doutor Francês">
+            <h3>Universo DrF</h3>
+
+            <ul>
+              {universe.map(({ label, href }) => (
+                <li key={href}>
+                  <Link href={href}>{label}</Link>
                 </li>
               ))}
             </ul>
           </nav>
 
           <div>
-            <p className="mb-4 font-semibold text-[#D9B874]">Fale com o professor</p>
+            <h3>Parlons ensemble</h3>
+
+            <p className="df-footer-description">
+              Estamos à disposição para orientar
+              seu percurso de aprendizagem.
+            </p>
+
+            <p className="df-footer-phone">
+              +55 (93) 99978-3017
+            </p>
+
             {whatsapp ? (
               <a
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex border border-[#D9B874] px-5 py-3 font-medium hover:bg-[#D9B874] hover:text-navy"
+                className="df-footer-contact"
               >
-                Conversar pelo WhatsApp
+                <MessageCircle size={19} />
+                WhatsApp
+                <ArrowUpRight size={17} />
               </a>
             ) : (
-              <Link href="/contato" className="underline underline-offset-4">
-                Ver página de contato
+              <Link
+                href="/contato"
+                className="df-footer-contact"
+              >
+                Entre em contato
               </Link>
             )}
           </div>
+
         </div>
 
-        <p className="border-t border-ivory/25 pt-5 text-sm text-ivory/75">
-          © 2026 Doutor Francês. Todos os direitos reservados.
-        </p>
+        <div className="df-footer-bottom">
+
+          <p>
+            © {new Date().getFullYear()} Doutor Francês.
+            Todos os direitos reservados.
+          </p>
+
+          <nav aria-label="Informações legais">
+            <Link href="/privacidade">
+              Política de privacidade
+            </Link>
+
+            <Link href="/termos">
+              Termos de uso
+            </Link>
+          </nav>
+
+        </div>
+
       </div>
     </footer>
   );
