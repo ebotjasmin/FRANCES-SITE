@@ -1,5 +1,7 @@
 "use client";
 
+import BackgroundVideo from "./BackgroundVideo";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -71,14 +73,14 @@ export default function SpecialCourses() {
       className="max-w-[1600px] mx-auto px-5 lg:px-10 py-16 lg:py-24"
     >
       {!reduced && (
-        <video
+        <BackgroundVideo
           className="df-background-video"
           src="/videos/paris.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
+
+
+
+
+
         />
       )}
       <div className="df-video-overlay" aria-hidden="true" />

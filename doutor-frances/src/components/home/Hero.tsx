@@ -1,5 +1,7 @@
 "use client";
 
+import BackgroundVideo from "./BackgroundVideo";
+
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
@@ -11,16 +13,16 @@ export default function Hero() {
     <section className="df-landing">
 
       {!reduced && (
-        <video
+        <BackgroundVideo
           className="df-landing-video"
           src="/videos/france.mp4"
           poster="/videos/france-poster.webp"
-          preload="metadata"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
+
+
+
+
+
+
         />
       )}
 
