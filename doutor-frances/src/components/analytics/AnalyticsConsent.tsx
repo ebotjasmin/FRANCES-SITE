@@ -84,8 +84,9 @@ export default function AnalyticsConsent() {
     if (!w.gtag) {
       w.dataLayer = w.dataLayer || [];
 
-      w.gtag = (...args: unknown[]) => {
-        w.dataLayer?.push(args);
+      w.gtag = function () {
+        // eslint-disable-next-line prefer-rest-params
+        w.dataLayer?.push(arguments);
       };
 
       w.gtag("js", new Date());
