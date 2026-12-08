@@ -6,7 +6,7 @@ import {
 } from "../../lib/campaign";
 
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Cookie } from "lucide-react";
@@ -21,27 +21,58 @@ type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
+
+type Consent = "accepted" | "rejected" | null;
+
+function subscribeConsent(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("drf-consent-change", callback);
+
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("drf-consent-change", callback);
+  };
+}
+
+function readConsent(): Consent {
+  try {
+    const value = localStorage.getItem(CONSENT_KEY);
+    return value === "accepted" || value === "rejected"
+      ? value
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function serverConsent(): Consent {
+  return null;
+}
+
+function clientReady() {
+  return true;
+}
+
+function serverReady() {
+  return false;
+}
+
 export default function AnalyticsConsent() {
   const pathname = usePathname();
 
-  const [choice, setChoice] = useState<
-    "accepted" | "rejected" | null
-  >(null);
+  const choice = useSyncExternalStore(
+    subscribeConsent,
+    readConsent,
+    serverConsent
+  );
 
-  const [ready, setReady] = useState(false);
+  const ready = useSyncExternalStore(
+    subscribeConsent,
+    clientReady,
+    serverReady
+  );
+
   const [opened, setOpened] = useState(false);
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(CONSENT_KEY);
-
-      if (saved === "accepted" || saved === "rejected") {
-        setChoice(saved);
-      }
-    } catch {}
-
-    setReady(true);
-  }, []);
 
   useEffect(() => {
     if (!ready || choice !== "accepted") return;
@@ -53,8 +84,8 @@ export default function AnalyticsConsent() {
     if (!w.gtag) {
       w.dataLayer = w.dataLayer || [];
 
-      w.gtag = function () {
-        w.dataLayer?.push(arguments);
+      w.gtag = (...args: unknown[]) => {
+        w.dataLayer?.push(args);
       };
 
       w.gtag("js", new Date());
@@ -119,7 +150,7 @@ export default function AnalyticsConsent() {
       return;
     }
 
-    setChoice(value);
+    window.dispatchEvent(new Event("drf-consent-change"));
     setOpened(false);
 
     if (value === "rejected") {
