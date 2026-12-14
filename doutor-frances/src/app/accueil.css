@@ -1,0 +1,41 @@
+.df-landing {min-height:calc(100svh - 96px);background:#071b3d url(/videos/france-poster.webp) center/cover}
+.df-landing-overlay {background:linear-gradient(180deg,#04183755,#031734aa 50%,#041737bf)}
+.df-landing-label {text-wrap:balance;letter-spacing:.19em;font-size:clamp(.7rem,1vw,.85rem)}
+.df-landing-label::after {content:"";display:block;width:54px;height:2px;margin:20px auto 0;background:#e8c88a}
+.df-landing h1 {letter-spacing:-.035em;text-shadow:0 3px 24px #06173555}
+.df-landing h1 em {color:#ffe1a1}
+.df-landing-description {text-wrap:balance;margin-top:20px}
+.df-landing-buttons a {border-radius:9px;min-height:54px;padding:12px 30px;box-shadow:0 5px 16px #06173038}
+.df-landing-buttons .df-btn-secondary:not(:hover) {background:#081e4066;backdrop-filter:blur(6px)}
+.df-actions {gap:12px}
+.df-actions>a:not(.df-student) {border-radius:8px;padding-inline:20px}
+.df-actions button {cursor:pointer;min-height:44px;min-width:44px}
+.df-student {min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;color:#071b3d;white-space:nowrap}
+.df-student:hover {color:#896321}
+header :focus-visible,.df-landing a:focus-visible {outline:3px solid #d9ab57;outline-offset:4px}
+@media (min-width:1440px) and (max-width:1650px) {
+ header [data-drf-wordmark] {font-size:33px}
+ header nav a {font-size:17px}
+ header nav {gap:15px}
+}
+@media (max-width:1023px) {.df-landing {min-height:calc(100svh - 80px)}}
+@media (max-width:639px) {
+ .df-actions {gap:0}
+ .df-student span {display:none}
+ .df-landing {padding:46px 19px 85px}
+ .df-landing-label {max-width:32ch;margin:0 auto 22px}
+ .df-landing h1 {font-size:clamp(2.6rem,12.7vw,4.5rem)}
+ .df-landing-buttons {margin-top:28px;gap:12px}
+ .df-landing-buttons a {font-size:20px}
+}
+@media (prefers-reduced-motion:reduce) {
+ .df-landing-scroll,.df-landing-buttons a {animation:none;transition:none}
+ .df-landing-buttons a:hover {transform:none}
+}
+.df-access {margin:auto;width:min(92vw,440px);padding:30px;color:#071b3d;background:#faf7f0;border-radius:16px;box-shadow:0 16px 60px #06173544}
+.df-access::backdrop {background:#041737a8}
+.df-access form {float:right}
+.df-access form button {display:grid;place-items:center}
+.df-access h2 {font:600 34px var(--font-display)}
+.df-access p {margin:18px 0;line-height:1.6}
+.df-access a {font-weight:700;text-decoration:underline;text-underline-offset:4px}

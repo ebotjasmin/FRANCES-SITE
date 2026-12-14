@@ -20,6 +20,7 @@ import "@fontsource/dm-sans/latin-700.css";
 import "./globals.css";
 import "./parisienne.css";
 import "./mobile-premium.css";
+import "./accueil.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
