@@ -32,10 +32,3 @@ header :focus-visible,.df-landing a:focus-visible {outline:3px solid #d9ab57;out
  .df-landing-scroll,.df-landing-buttons a {animation:none;transition:none}
  .df-landing-buttons a:hover {transform:none}
 }
-.df-access {margin:auto;width:min(92vw,440px);padding:30px;color:#071b3d;background:#faf7f0;border-radius:16px;box-shadow:0 16px 60px #06173544}
-.df-access::backdrop {background:#041737a8}
-.df-access form {float:right}
-.df-access form button {display:grid;place-items:center}
-.df-access h2 {font:600 34px var(--font-display)}
-.df-access p {margin:18px 0;line-height:1.6}
-.df-access a {font-weight:700;text-decoration:underline;text-underline-offset:4px}

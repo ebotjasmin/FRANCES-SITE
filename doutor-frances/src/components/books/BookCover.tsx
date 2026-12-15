@@ -1,9 +1,22 @@
+import Image from "next/image";
 import { BookOpen, Plane } from "lucide-react";
 import { books } from "../../data/books";
 
 type Book = (typeof books)[number];
 
 export default function BookCover({ book }: { book: Book }) {
+  if (book.slug === "frances-no-bolso") {
+    return (
+      <Image
+        src="/images/francais-no-bolso.png"
+        alt=""
+        width={640}
+        height={640}
+        className="df-bolso-cover"
+      />
+    );
+  }
+
   const Icon = book.category === "Viagens" ? Plane : BookOpen;
 
   return (

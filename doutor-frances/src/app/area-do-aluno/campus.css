@@ -1,0 +1,51 @@
+.study{width:min(1200px,100%);margin:auto;display:grid;grid-template-columns:190px minmax(0,1fr);gap:4vw}
+.study nav{align-self:start;position:sticky;top:130px;display:grid;gap:6px}
+.study button,.study-line{cursor:pointer;display:flex;gap:12px;align-items:center;min-height:48px;padding:12px 16px;font-weight:600;font-size:15px;border-radius:10px;text-align:left}
+.study nav button[aria-current],.study-next{background:#071b3d;color:white}
+.study button:hover,.study-line:hover,.study button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #bd9447}
+.study small{font-size:12px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:#815c22}
+.study h1,.study h2{font:600 clamp(34px,4vw,54px)/1.08 var(--font-display);margin:8px 0 24px}
+.study h2{font-size:clamp(26px,3vw,34px);margin:10px 0}
+.study p{margin:10px 0 20px}
+.study-hero{padding:clamp(24px,4vw,50px);background:linear-gradient(100deg,#051836 0%,#061d40df 35%,#061d4022),url(/images/paris-campus.webp) center 49%/cover;color:white;border-radius:20px}
+.study-hero small{color:#ffe1a1}
+.study-hero h2{font-size:clamp(38px,4vw,58px)}
+.study-hero button{background:#ffe1a1;color:#071b3d;padding-inline:22px}
+.study section{background:white;border:1px solid #ede5d8;border-radius:18px;padding:20px 28px;margin:21px 0}
+.study-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.study-row b{font-size:14px}
+.study progress{width:100%;height:10px;accent-color:#137062;margin:10px 0}
+.study .study-line{width:100%;border-top:1px solid #ede5d8;border-radius:4px;margin-top:6px}
+.study-line svg:last-child{margin-left:auto;flex-shrink:0}
+.study-line b{color:#815c22}
+@media(max-width:980px){
+.study{display:block;padding-bottom:60px}
+.study nav{display:flex;background:#fff;position:fixed;inset:auto 0 0;justify-content:space-evenly;z-index:55;border-top:1px solid #ded8cd;padding:5px 0 calc(5px + env(safe-area-inset-bottom))}
+.study nav button{flex-direction:column;gap:4px;font-size:12px;padding:7px;flex:1}
+.study section{padding:16px}
+.study-hero{background-image:linear-gradient(90deg,#041631ec,#04163166),url(/images/paris-campus.webp)}
+body:has(.study) :is(a[href*="wa.me"],a[href*="api.whatsapp.com"]){display:none}
+body:has(.study) footer{padding-bottom:100px}
+}
+@media(max-width:980px){
+ .study nav{padding-left:51px;gap:0}
+ .study nav button{padding-inline:2px}
+ body:has(.study) .df-cookie-settings{left:5px;bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+.study-body,.book fieldset{min-width:0;overflow-wrap:anywhere}
+.book .parts,.book form{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.book .parts button{padding:10px 13px;background:#f4f1ea}
+.book .parts [aria-pressed=true]{background:#071b3d;color:white}
+.book .study-line b,.book .study-line svg{flex-shrink:0;white-space:nowrap}
+.book details{margin:6px 0 20px}
+.book summary{cursor:pointer;color:#825715;font-weight:600}
+.book-table{overflow:auto}
+.book table{width:100%;text-align:left}
+.book :is(td,th){padding:10px;border-bottom:1px solid #ded8cd}
+.book th{background:#faf7f0}
+.book fieldset{margin:20px 0}
+.book legend{font-weight:700}
+.book input{border:1px solid #718096;max-width:100%;padding:10px;border-radius:6px}
+.book .quiz button:disabled{cursor:default}
+.book .quiz button:disabled:hover{box-shadow:none}
+.book .quiz button:disabled{color:#55647a}

@@ -1,0 +1,31 @@
+.campus-preview{background:#faf7f0;padding:clamp(20px,5vw,88px) 5%;min-height:calc(100svh - 96px);display:grid;align-items:center;color:#071b3d}
+.campus-frame{display:grid;grid-template-columns:45% 55%;width:min(1100px,100%);margin:auto;background:white;border-radius:18px;overflow:hidden;box-shadow:0 18px 58px #10284918}
+.campus-photo{background:linear-gradient(#05193877,#05193850,#051938ee),url(/images/paris-campus.webp) center/cover;color:white;padding:10%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:550px}
+.campus-photo span,.campus-panel small{font:700 12px var(--font-body);letter-spacing:.15em;text-transform:uppercase}
+.campus-photo strong{font:600 clamp(48px,5vw,80px)/.93 var(--font-display);margin:24px 0}
+.campus-photo i{color:#ffe1a1;font-weight:500}
+.campus-panel{padding:clamp(28px,5vw,78px);align-self:center}
+.campus-panel small{color:#805918;letter-spacing:.1em}
+.campus-panel h1{font:600 clamp(38px,4vw,60px)/1 var(--font-display);margin:18px 0}
+.campus-panel p{line-height:1.65;margin-bottom:24px;color:#43526a}
+.campus-panel button,.campus-panel input{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:8px;padding:12px;font:600 16px var(--font-body);margin:10px 0}
+.campus-panel button{cursor:pointer;border:1px solid #cad1dc}
+.campus-panel input{border:1px solid #718096}
+.campus-panel .campus-main{background:#071b3d;color:white;border-color:#071b3d}
+.campus-panel button:hover{box-shadow:inset 0 0 0 2px #d9b874}
+.campus-panel a{display:block;text-align:center;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:16px 0}
+.campus-panel [role=alert]{color:#a12239}
+@media(max-width:740px){
+.campus-frame{grid-template-columns:100%}
+.campus-photo{min-height:140px;padding:20px;background-position:center 45%}
+.campus-photo strong{font-size:36px;margin:8px 0}
+.campus-photo br{display:none}
+.campus-photo i{margin-left:.22em}
+.campus-panel{padding:24px 18px}
+.campus-preview{padding:16px 4% 86px;min-height:auto}
+}
+.campus-panel details{margin:18px 0;line-height:1.5}
+.campus-panel summary{cursor:pointer;font-weight:600}
+.campus-panel details label{display:block;margin:14px 0}
+.campus-panel details input[type=checkbox]{display:inline-block;width:18px;height:18px;min-height:0;padding:0;margin:0 6px 0 0;vertical-align:middle}
+.campus-panel details input:not([type=checkbox]){font:14px monospace}

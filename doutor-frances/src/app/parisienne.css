@@ -1612,3 +1612,27 @@ button[aria-pressed="true"] {
   }
 }
 
+
+/* Français no Bolso */
+.df-bolso-cover {
+  width: min(100%, 310px);
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 20px 38px #071b3d35;
+}
+.df-book-detail-visual .df-bolso-cover { width: min(100%, 430px); }
+.df-book-detail-info .df-bolso-status {
+  padding-left: 14px;
+  border-left: 3px solid var(--drf-champagne);
+  line-height: 1.5;
+  font-size: 1rem;
+}
+.df-bolso-guide { max-width: 920px; margin: 60px auto 0; }
+.df-bolso-guide h2 { font: 600 clamp(32px, 4vw, 48px)/1.1 "Cormorant Garamond", serif; margin-bottom: 24px; }
+.df-bolso-guide details { border-top: 1px solid #b58a3960; }
+.df-bolso-guide summary { padding: 20px 0; cursor: pointer; font-weight: 600; }
+.df-bolso-guide p { line-height: 1.7; padding-bottom: 20px; max-width: 70ch; }
+@media (max-width: 700px) {
+  .df-book-detail-visual:has(.df-bolso-cover) { padding: 20px; }
+  .df-book-detail-visual .df-bolso-cover { width: min(100%, 235px); }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { UserRound, Menu, X } from "lucide-react";
 
@@ -19,7 +19,6 @@ const links = [
 ];
 
 export default function Navbar() {
-  const student = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
   return (
@@ -68,17 +67,11 @@ export default function Navbar() {
           </nav>
 
           <div className="df-actions flex shrink-0 items-center gap-4">
-            <button className="df-student" aria-haspopup="dialog" aria-label="Área do aluno"
-              onClick={() => { setOpen(false); student.current?.showModal(); }}>
+            <Link className="df-student" href="/area/" aria-label="Área do aluno"
+              onClick={() => setOpen(false)}>
               <UserRound size={19} aria-hidden />
               <span>Área do aluno</span>
-            </button>
-            <dialog ref={student} className="df-access" aria-labelledby="df-access-title">
-              <form method="dialog"><button aria-label="Fechar"><X /></button></form>
-              <h2 id="df-access-title">Área do aluno</h2>
-              <p>Estamos preparando sua biblioteca digital. Para consultar a disponibilidade do Français no Bolso, fale com o professor Prince.</p>
-              <Link href="/contato/" onClick={() => student.current?.close()}>Consultar disponibilidade →</Link>
-            </dialog>
+            </Link>
 
             <Link
               href="/matricula"
